@@ -1,5 +1,7 @@
 {
- "fehler": [],
+ "fehler": [
+  "FotMob: HTTPError: HTTP Error 401: Unauthorized"
+ ],
  "spiele": {
   "2026-08-16": {
    "fotmob": "5905860",
@@ -323,5 +325,5 @@
    }
   }
  },
- "stand": "2026-11-29T02:21Z"
+ "stand": "2026-11-30T12:30Z"
 }
