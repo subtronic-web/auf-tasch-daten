@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-11-30",
+  "aktualisiert": "2026-12-01",
   "news": [
+    {
+      "titel": "Jetzt Tickets für \"Hansa tischt auf\" sichern",
+      "datum": "2026-12-01",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/jetzt-tickets-fuer-hansa-tischt-auf-sichern.html"
+    },
     {
       "titel": "viele Stimmen werden zu einer – Weihnachtssingen im Ostseestadion",
       "datum": "2026-11-30",
@@ -54,12 +60,6 @@
       "datum": "2026-11-23",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/regioanlliga-ja-zum-kompass-modell.html"
-    },
-    {
-      "titel": "Trotz guter Leistung – FCH unterliegt in Duisburg mit 0:2",
-      "datum": "2026-11-22",
-      "kategorie": "Spiel",
-      "url": "https://www.fch.de/news/trotz-guter-leistung-fch-unterliegt-in-duisburg-mit-02.html"
     }
   ]
 }
