@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-01",
+  "aktualisiert": "2026-12-02",
   "news": [
+    {
+      "titel": "Fan-Infos fürs Auswärtsspiel bei Fortuna Köln",
+      "datum": "2026-12-02",
+      "kategorie": "Fan-Infos",
+      "url": "https://www.fch.de/news/fan-infos-fuers-auswaertsspiel-bei-fortuna-koeln.html"
+    },
     {
       "titel": "Jetzt Tickets für \"Hansa tischt auf\" sichern",
       "datum": "2026-12-01",
@@ -54,12 +60,6 @@
       "datum": "2026-11-25",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/f-c-hansa-und-w-holz-setzen-zusammenarbeit-fort.html"
-    },
-    {
-      "titel": "Schluss mit dem Reform-Frust! Die 3. Liga hat geliefert – jetzt sind die Regionalligen am Zug",
-      "datum": "2026-11-23",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/regioanlliga-ja-zum-kompass-modell.html"
     }
   ]
 }
