@@ -170,34 +170,72 @@ def kategorie(n):
     return "Verein"
 
 
+# Infoblock am Ende des Spielberichts. fch.de schreibt ihn nicht immer gleich:
+# mal „Zuschauer“ vor „Schiedsrichter“, mal danach, mal „Torfolge“, mal „Torerfolge“.
+# Deshalb jedes Feld einzeln und in beliebiger Reihenfolge suchen.
+TORFOLGE = r"Tor(?:er)?folgen?:?"
+INFO_ENDE = r"(?=\s+(?:Zuschauer:|Schiedsrichter(?:in)?:|" + TORFOLGE + r"|Gelb|Rot|‹|zurück)|$)"
+
+
+def ist_spielbericht(body):
+    return bool(re.search(TORFOLGE, body) or re.search(r"Zuschauer:\s*[\d.]+", body))
+
+
+def infoblock(body):
+    """Liest Aufstellung, Zuschauer, Schiri und Torfolge aus dem Spielbericht (Reihenfolge egal)."""
+    out = {}
+    m = re.search(r"Zuschauer:\s*([\d][\d.]*)", body)
+    if m:
+        out["zus"] = m.group(1).strip(".")
+    m = re.search(r"FCH:\s*(.+?)" + INFO_ENDE, body)
+    if m:
+        out["xi"] = m.group(1).strip()
+    m = re.search(r"Schiedsrichter(?:in)?:\s*(.+?)" + INFO_ENDE, body)
+    if m:
+        out["schiri"] = m.group(1).strip()
+    m = re.search(TORFOLGE + r"\s*(.+?)(?:\s+‹|\s+zurück|$)", body)
+    if m:
+        out["torfolge"] = m.group(1).strip()[:300]
+    return out
+
+
+def braucht_bericht(g):
+    """Spiel ist vorbei, aber Spielbericht oder Zuschauerzahl fehlen noch: bis 14 Tage danach weiter suchen."""
+    s = MED["spiele"].get(g["start"], {})
+    d = day(g["start"])
+    return d <= HEUTE <= d + dt.timedelta(days=14) and not (s.get("nachbericht") and s.get("zus"))
+
+
 def berichte():
     for g in HEIM:
-        if not relevant(g, 5, 3):
+        if not (relevant(g, 5, 3) or braucht_bericht(g)):
             continue
         s = slot(g)
         d = day(g["start"])
         for n in NEWS:
             nd = day(n["datum"])
             text_kurz = n["titel"] + " " + n["teaser"]
-            # Nachbericht: am Spieltag oder in der Nacht danach, mit Torfolge im Text
-            if "nachbericht" not in s and d <= nd <= d + dt.timedelta(days=1):
+            # Nachbericht: am Spieltag oder bis 2 Tage danach, mit Infoblock (Torfolge/Zuschauer) im Text
+            if not (s.get("nachbericht") and s.get("zus")) and d <= nd <= d + dt.timedelta(days=2):
                 body = artikel(n["url"])
-                if "Torfolge" in body and mentions(body, g["opp"]):
+                if ist_spielbericht(body) and mentions(body, g["opp"]):
                     s["nachbericht"] = {"titel": n["titel"], "url": n["url"]}
-                    m = re.search(r"FCH:\s*(.+?)\s+Zuschauer:\s*([\d.]+)", body)
-                    if m:
-                        s["xi"] = m.group(1).strip()
-                        s["zus"] = m.group(2).strip(".")
-                    m = re.search(r"Schiedsrichter(?:in)?:\s*(.+?)\s+Torfolge:", body)
-                    if m:
-                        s["schiri"] = m.group(1).strip()
-                    m = re.search(r"Torfolge:\s*(.+?)(?:\s+‹|\s+zurück|$)", body)
-                    if m:
-                        s["torfolge"] = m.group(1).strip()[:300]
+                    for k, v in infoblock(body).items():
+                        if k in ("xi", "schiri") and s.get(k):
+                            continue  # FotMob-/frühere Werte nicht überschreiben
+                        s[k] = v
             # Vorbericht: bis zu 4 Tage vorher, nennt den Gegner, ist kein Ticket- oder Fan-Info-Artikel
             if "vorbericht" not in s and d - dt.timedelta(days=4) <= nd <= d and kategorie(n) not in ("Tickets", "Fan-Infos"):
-                if mentions(text_kurz, g["opp"]) and "Torfolge" not in artikel(n["url"]):
+                if mentions(text_kurz, g["opp"]) and not ist_spielbericht(artikel(n["url"])):
                     s["vorbericht"] = {"titel": n["titel"], "url": n["url"]}
+
+
+def zuschauer_pruefen():
+    """Warnt in medien.json, wenn ein Spiel 2+ Tage vorbei ist und die Zuschauerzahl immer noch fehlt."""
+    for g in HEIM:
+        d = day(g["start"])
+        if d + dt.timedelta(days=2) <= HEUTE <= d + dt.timedelta(days=14) and not MED["spiele"].get(g["start"], {}).get("zus"):
+            FEHLER.append(f"Zuschauerzahl fehlt noch: {g['start']} {g['opp']}")
 
 
 def datum_aus(text, ref_year, ref_month):
@@ -425,6 +463,7 @@ step("ARD", ard)
 step("Kogge", kogge)
 step("Ticketshop", shop)
 step("FotMob", fotmob)
+step("Zuschauer-Check", zuschauer_pruefen)
 
 MED["fehler"] = FEHLER
 neu = json.dumps(MED, ensure_ascii=False, indent=1, sort_keys=True)
