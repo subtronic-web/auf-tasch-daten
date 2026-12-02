@@ -295,16 +295,22 @@
     "nr": 8,
     "url": "https://www.fch.de/files/kogge/2026-2027-08.pdf"
    },
+   "nachbericht": {
+    "titel": "FCH FÄHRT SOUVERÄNEN SIEG GEGEN HAVELSE EIN",
+    "url": "https://www.fch.de/news/fch-faehrt-souveraenen-sieg-gegen-havelse-ein.html"
+   },
    "opp": "TSV Havelse",
    "pkNach": "24atq9mIAok",
    "pkVor": "oax_5FxG74c",
    "schiri": "Simon Schreiner",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2399",
+   "torfolge": "1:0 Kopzc (23.), 2:0 Voglsammer (56.)",
    "vorbericht": {
     "titel": "FCH WILL GEGEN HAVELSE DEN ZWEITEN HEIMSIEG IN FOLGE!",
     "url": "https://www.fch.de/news/fch-will-gegen-havelse-den-zweiten-heimsieg-in-folge.html"
    },
-   "xi": "Klewin – Karada, Carstens, Pfanne, Kölle – Dietze (80. Schuster), Fatkić, Dirkner (78. Michaelis) – Kopacz (90. Brzozowski), Voglsammer (82. Kiedl), Dajaku (82. Krauß)"
+   "xi": "Klewin – Karada, Carstens, Pfanne, Kölle – Dietze (80. Schuster), Fatkić, Dirkner (78. Michaelis) – Kopacz (90. Brzozowski), Voglsammer (82. Kiedl), Dajaku (82. Krauß)",
+   "zus": "23.538"
   },
   "2026-12-13": {
    "opp": "SC Verl",
@@ -325,5 +331,5 @@
    }
   }
  },
- "stand": "2026-12-01T11:13Z"
+ "stand": "2026-12-02T16:25Z"
 }
