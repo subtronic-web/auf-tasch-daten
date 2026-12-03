@@ -233,7 +233,6 @@ KICK_PLAN_JS = """()=>{const out={next:null,done:[]};const g=GAMES[0];
  if(g&&g.time&&!g.end)out.next={id:g.id,kickoff:berlinMs(g.start,g.time)};
  for(const [id,r] of Object.entries(RESULTS)){if(r&&Number.isInteger(r.home)&&Number.isInteger(r.away))out.done.push({id,home:r.home,away:r.away})}
  return out}"""
-KICK_AUSWERTEN_NACH_MS = 90 * 60000
 
 
 def _ms(v):
@@ -280,7 +279,8 @@ def kick_auto(q, plan, jetzt_ms=None):
         if not r:
             continue
         k = _ms(r.get("kickoff"))
-        if not k or jetzt_ms < k + KICK_AUSWERTEN_NACH_MS:
+        # Gewertet wird, sobald OpenLigaDB das Spiel als beendet meldet (nur dann steht es in RESULTS).
+        if not k or jetzt_ms < k:
             continue
         alt = r.get("result") or {}
         if alt.get("home") == d["home"] and alt.get("away") == d["away"]:
