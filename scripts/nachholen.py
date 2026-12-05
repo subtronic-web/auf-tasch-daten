@@ -29,6 +29,7 @@ FEHLER = []
 
 
 def get(url, timeout=25):
+    url = urllib.parse.quote(url, safe=":/?=&%#+@,;")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
@@ -100,6 +101,13 @@ def artikel(url):
     return ARTIKEL[url]
 
 
+ERGEBNIS = re.compile(r"\b\d{1,2}:\d{1,2}\b|punkt|sieg|unterlieg|verlier|niederlage|endet|remis|ausgleich|moral|baden|feier|erfolg|pleite|enttaeusch", re.I)
+
+
+def nach_spiel_titel(t):
+    return bool(ERGEBNIS.search(norm(t)))
+
+
 def kategorie(t):
     t = norm(t)
     if "ticket-info" in t or "vorverkauf" in t:
@@ -163,13 +171,17 @@ for g in OFFEN:
     try:
         for n in NEWS:
             nd = day(n["datum"])
-            if "nachbericht" not in s and d <= nd <= d + dt.timedelta(days=2):
+            kurz = n["titel"] + " " + n["teaser"]
+            if "nachbericht" not in s and d <= nd <= d + dt.timedelta(days=2) and not kategorie(n["titel"]):
                 body = artikel(n["url"])
-                if ist_spielbericht(body) and mentions(body, g["opp"]):
+                if mentions(body, g["opp"]) and (ist_spielbericht(body) or (mentions(kurz, g["opp"]) and nach_spiel_titel(n["titel"]))):
                     s["nachbericht"] = {"titel": n["titel"], "url": n["url"]}
                     s.update(infoblock(body))
-            if "vorbericht" not in s and d - dt.timedelta(days=4) <= nd <= d and not kategorie(n["titel"]):
-                if mentions(n["titel"] + " " + n["teaser"], g["opp"]) and not ist_spielbericht(artikel(n["url"])):
+        for n in NEWS:
+            nd = day(n["datum"])
+            kurz = n["titel"] + " " + n["teaser"]
+            if "vorbericht" not in s and d - dt.timedelta(days=4) <= nd <= d and not kategorie(n["titel"]) and not nach_spiel_titel(n["titel"]):
+                if mentions(kurz, g["opp"]) and n["url"] != (s.get("nachbericht") or {}).get("url") and not ist_spielbericht(artikel(n["url"])):
                     s["vorbericht"] = {"titel": n["titel"], "url": n["url"]}
     except Exception as e:
         FEHLER.append(f"Bericht {g['start']}: {e}"[:200])
@@ -186,23 +198,43 @@ def yt_suche(q):
     return out
 
 
+DATUM = {}
+
+
+def video_datum(vid):
+    if vid not in DATUM:
+        h = get("https://www.youtube.com/watch?v=" + vid)
+        m = re.search(r'"(?:uploadDate|publishDate)":"(\d{4}-\d{2}-\d{2})', h) or re.search(r'itemprop="(?:uploadDate|datePublished)" content="(\d{4}-\d{2}-\d{2})', h)
+        DATUM[vid] = m.group(1) if m else ""
+    return DATUM[vid]
+
+
 for g in OFFEN:
     s = ERG[g["start"]]
+    d = day(g["start"])
     try:
+        kandidaten = []
         for kw in keywords(g["opp"])[:1]:
-            for vid, titel in yt_suche("PK " + kw):
+            for q in ("PK " + kw, "Pressekonferenz " + kw):
+                for v in yt_suche(q):
+                    if v not in kandidaten:
+                        kandidaten.append(v)
+        for vid, titel in kandidaten:
                 t = norm(titel)
-                if "pk" not in t or not mentions(titel, g["opp"]):
+                if ("pk" not in t.split() and "pk " not in t and "pressekonferenz" not in t) or not mentions(titel, g["opp"]):
+                    continue
+                vd = video_datum(vid)
+                if not vd or not (d - dt.timedelta(days=5) <= day(vd) <= d + dt.timedelta(days=2)):
                     continue
                 # Heim: „Rostock vs. Gegner“, auswärts: „Gegner vs. Rostock“
                 tt = t.replace("f.c. hansa ", "hansa ")
-                heim_titel = "rostock vs" in tt
-                if g["aw"] == heim_titel:
+                if " vs" in tt and g["aw"] == ("rostock vs" in tt):
                     continue
-                if "vor dem spiel" in t and "pkVor" not in s:
-                    s["pkVor"] = vid
-                elif "nach dem spiel" in t and "pkNach" not in s:
+                nach = "nach dem spiel" in t or ("vor dem spiel" not in t and day(vd) >= d)
+                if nach and "pkNach" not in s:
                     s["pkNach"] = vid
+                elif not nach and "pkVor" not in s:
+                    s["pkVor"] = vid
     except Exception as e:
         FEHLER.append(f"PK {g['start']}: {e}"[:200])
 
