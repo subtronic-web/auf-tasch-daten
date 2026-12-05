@@ -259,6 +259,10 @@
    "xi": "Klewin – Carstens, Pfanne, Wallner – Karada (84. Bohnert), Schuster (89. Michaelis), Dirkner, Kölle (46. Brzozowski) – Kopacz (46. Krauß), Fatkić – Voglsammer (84. Lennemann)",
    "zus": "22.930"
   },
+  "2026-11-22": {
+   "aw": true,
+   "opp": "MSV Duisburg"
+  },
   "2026-11-27": {
    "fotmob": "5905989",
    "highlights": [
@@ -312,6 +316,33 @@
    "xi": "Klewin – Karada, Carstens, Pfanne, Kölle – Dietze (80. Schuster), Fatkić, Dirkner (78. Michaelis) – Kopacz (90. Brzozowski), Voglsammer (82. Kiedl), Dajaku (82. Krauß)",
    "zus": "23.538"
   },
+  "2026-12-05": {
+   "aw": true,
+   "highlights": [
+    {
+     "name": "MAGENTA SPORT",
+     "url": "https://www.youtube.com/watch?v=2OkNYLJU2FA"
+    },
+    {
+     "name": "Sky Sport",
+     "url": "https://www.youtube.com/watch?v=Ib253VQj_pA"
+    }
+   ],
+   "nachbericht": {
+    "titel": "ZWEITER FCH-SIEG IN SERIE – 2:1-ERFOLG BEI FORTUNA KÖLN",
+    "url": "https://www.fch.de/news/zweiter-fch-sieg-in-serie-21-erfolg-bei-fortuna-koeln.html"
+   },
+   "opp": "Fortuna Köln",
+   "pkVor": "N6DvOrwmR2I",
+   "schiri": "Yannick Sager",
+   "torfolge": "0:1 (14.) Dirkner, 0:2 (23.) Pfanne, 1:2 (50.) Najar",
+   "vorbericht": {
+    "titel": "LETZTE AUSWÄRTSTOUR DES JAHRES – FCH WILL IN KÖLN PUNKTEN!",
+    "url": "https://www.fch.de/news/letzte-auswaertstour-des-jahres-fch-will-in-koeln-punkten.html"
+   },
+   "xi": "Klewin – Karada (46. Bohnert), Pfanne, Carstens, Kölle – Dirkner (80. Gürleyen), Fatkic – Kopacz (64. Michaelis), Dietze (64. Schuster), Dajaku (73. Krauß) – Voglsammer",
+   "zus": "5.310"
+  },
   "2026-12-13": {
    "opp": "SC Verl",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2400",
@@ -331,5 +362,5 @@
    }
   }
  },
- "stand": "2026-12-04T10:37Z"
+ "stand": "2026-12-05T16:57Z"
 }
