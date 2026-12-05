@@ -87,6 +87,11 @@
    "stream": [],
    "audio": [
     {
+     "name": "NDR 1 Radio MV",
+     "kurz": "NDR Audio",
+     "url": "https://www.sportschau.de/fussball/bundesliga3/alle-audiostreams-der-3-liga,audiostreams-dritte-liga-uebersicht-100.html"
+    },
+    {
      "name": "Hansa-Fanradio",
      "kurz": "Fanradio",
      "url": "https://www.radio.de/s/hansa-fanradio"
