@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T18:11Z",
+ "stand": "2026-12-05T18:16Z",
  "spiele_vorbei": 16,
  "news_gelesen": 240,
  "spiele": {
@@ -13,7 +13,9 @@
    "zus": "3.204",
    "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Schuster, Dirkner (78. Fatkic) – Lennemann (88. Hummel), Dietze (46. Brzozowski), Krauß (78. Michaelis) – Voglsammer (66. Karada)",
    "schiri": "Felix Grund (Haidlfing)",
-   "torfolge": "0:1 (13.) Voglsammer, 1:1 (23.) Zor, 1:2 (33.) Voglsammer, 2:2 (44.) Dedic, 2:3 (51.) Lennemann"
+   "torfolge": "0:1 (13.) Voglsammer, 1:1 (23.) Zor, 1:2 (33.) Voglsammer, 2:2 (44.) Dedic, 2:3 (51.) Lennemann",
+   "pkNach": "8cGzVzb2m5M",
+   "pkVor": "W_H_h7w2ToQ"
   },
   "2026-08-16": {
    "opp": "SV Waldhof Mannheim",
@@ -24,7 +26,9 @@
    "vorbericht": {
     "titel": "ENDLICH WIEDER HEIMSPIEL – FCH EMPFÄNGT DEN WALDHOF",
     "url": "https://www.fch.de/news/endlich-wieder-heimspiel-fch-empfaengt-den-waldhof.html"
-   }
+   },
+   "pkNach": "SAm0gvgX5JQ",
+   "pkVor": "9FZ4bdGcvHc"
   },
   "2026-08-21": {
    "opp": "VfB Stuttgart",
@@ -35,7 +39,9 @@
    "vorbericht": {
     "titel": "ALLE IN WEISS ZUM POKAL – FCH EMPFÄNGT STUTTGART",
     "url": "https://www.fch.de/news/alle-in-weiss-zum-pokal-fch-empfaengt-stuttgart.html"
-   }
+   },
+   "pkNach": "y-Ewtuv3kfc",
+   "pkVor": "VwDJtGtXXPs"
   },
   "2026-08-30": {
    "opp": "1. FC Saarbrücken",
@@ -51,18 +57,14 @@
    "vorbericht": {
     "titel": "HANSA HISTORISCH: NICO NEIDHART IM KESSEL DER EMOTIONEN",
     "url": "https://www.fch.de/news/hansa-historisch-nico-neidhart-im-kessel-der-emotionen.html"
-   }
+   },
+   "pkVor": "5jp-FmWFONM",
+   "pkNach": "VdoUVU55m_0"
   },
   "2026-09-05": {
    "opp": "SV Wehen Wiesbaden",
-   "nachbericht": {
-    "titel": "SPÄTER AUSGLEICH VERHINDERT ERSTEN HEIMSIEG",
-    "url": "https://www.fch.de/news/spaeter-ausgleich-verhindert-ersten-heimsieg.html"
-   },
-   "vorbericht": {
-    "titel": "EINLADUNG: OFFIZIELLES FANCLUB-TREFFEN AM SONNABEND",
-    "url": "https://www.fch.de/news/einladung-offizielles-fanclub-treffen.html"
-   }
+   "pkVor": "bCUMTIJ5Igw",
+   "pkNach": "StQKzLRh56c"
   },
   "2026-09-11": {
    "opp": "Viktoria Köln",
@@ -74,7 +76,9 @@
    "vorbericht": {
     "titel": "IN KÖLN AUSWÄRTSSERIE FORTSETZEN",
     "url": "https://www.fch.de/news/unter-flutlicht-in-koeln-auswaertsserie-fortsetzen.html"
-   }
+   },
+   "pkNach": "5OsXxw7ZTFo",
+   "pkVor": "g1I6db0i1PY"
   },
   "2026-09-16": {
    "opp": "VfB Stuttgart II",
@@ -85,7 +89,9 @@
    "vorbericht": {
     "titel": "ALLE INFOS ZUM HEIMSPIEL GEGEN VFB STUTTGART II",
     "url": "https://www.fch.de/news/alle-infos-zum-heimspiel-gegen-vfb-stuttgart-ii.html"
-   }
+   },
+   "pkNach": "z4_iLiIfnf0",
+   "pkVor": "-tqfGQEPa00"
   },
   "2026-09-20": {
    "opp": "Rot-Weiss Essen",
@@ -101,7 +107,9 @@
    "vorbericht": {
     "titel": "VOLLE HÜTTE AN DER HAFENSTRASSE – FCH ZU GAST IN ESSEN",
     "url": "https://www.fch.de/news/volle-huette-an-der-hafenstrasse-fch-zu-gast-in-essen.html"
-   }
+   },
+   "pkNach": "reoUU6IxvI8",
+   "pkVor": "ppOY0-9ZX1I"
   },
   "2026-10-10": {
    "opp": "Würzburger Kickers",
@@ -117,18 +125,26 @@
    "vorbericht": {
     "titel": "NEUSTART NACH DER PAUSE: FCH ZU GAST IN WÜRZBURG",
     "url": "https://www.fch.de/news/neustart-nach-der-pause-fch-zu-gast-in-wuerzburg.html"
-   }
+   },
+   "pkNach": "KzRCZJZ-znY",
+   "pkVor": "X3tBYz5qAWs"
   },
   "2026-10-13": {
    "opp": "SV Meppen",
    "nachbericht": {
-    "titel": "AUF NACH AACHEN: FCH WILL NACH MEPPEN-PLEITE WIEDER PUNKTEN",
-    "url": "https://www.fch.de/news/auf-nach-aachen-fch-will-nach-meppen-pleite-wieder-punkten.html"
+    "titel": "0:2 GEGEN MEPPEN – FCH VERLIERT BEIM BREITENREITER-HEIMDEBÜT",
+    "url": "https://www.fch.de/news/02-gegen-meppen-fch-verliert-beim-breitenreiter-heimdebuet.html"
    },
+   "zus": "24.385",
+   "xi": "Unbehaun – Karada, Gürleyen, Carstens, Kölle (79. Brzozowski) – Schuster (79. Dirkner), Fatkic – Kopacz (59. Krauß), Dietze (59. Holten), Dajaku (69. Michaelis) – Voglsammer",
+   "schiri": "Martin Wilke",
+   "torfolge": "0:1 (73.) Rankic, 0:2 (89.) Touglo",
    "vorbericht": {
     "titel": "HEIMPREMIERE FÜR BREITENREITER: FCH EMPFÄNGT MEPPEN",
     "url": "https://www.fch.de/news/heimpremiere-fuer-breitenreiter-fch-empfaengt-meppen.html"
-   }
+   },
+   "pkNach": "bJwyQcR4Qyo",
+   "pkVor": "AxuvEfZ54xg"
   },
   "2026-10-17": {
    "opp": "Alemannia Aachen",
@@ -140,7 +156,9 @@
    "zus": "24.430",
    "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle (87. Brzozowski) – Fatkic, Dietze (65. Dirkner) – Karada (65. Voglsammer), Kopacz (65. Michaelis), Dajaku (46. Krauß) – Holten",
    "schiri": "Eric Weisbach",
-   "torfolge": "1:0 (8.) Köster, 2:0 (26.) Scepanik"
+   "torfolge": "1:0 (8.) Köster, 2:0 (26.) Scepanik",
+   "pkNach": "bHfm7ysw5ik",
+   "pkVor": "xZ-ZncQy2-w"
   },
   "2026-10-24": {
    "opp": "Fortuna Düsseldorf",
@@ -152,7 +170,9 @@
    "vorbericht": {
     "titel": "FCH WILL LIEFERN: FORTUNA DÜSSELDORF ZU GAST IN ROSTOCK",
     "url": "https://www.fch.de/news/fch-will-liefern-fortuna-duesseldorf-zu-gast-in-rostock.html"
-   }
+   },
+   "pkVor": "A-SJ4Jtrq2o",
+   "pkNach": "J28tuqHlxlE"
   },
   "2026-10-31": {
    "opp": "Jahn Regensburg",
@@ -168,7 +188,9 @@
    "vorbericht": {
     "titel": "FCH AUSWÄRTS IN REGENSBURG GEFORDERT",
     "url": "https://www.fch.de/news/fch-auswaerts-in-regensburg-gefordert.html"
-   }
+   },
+   "pkNach": "-OXL2g-ZmSk",
+   "pkVor": "4lRXrK-Rwr0"
   },
   "2026-11-07": {
    "opp": "SG Sonnenhof Großaspach",
@@ -180,7 +202,9 @@
    "vorbericht": {
     "titel": "ALLE INFOS ZUM HEIMSPIEL GEGEN GROßASPACH",
     "url": "https://www.fch.de/news/alle-infos-zum-heimspiel-gegen-grossaspach.html"
-   }
+   },
+   "pkNach": "bR7pW70fIg4",
+   "pkVor": "Uvw_hG4dbRw"
   },
   "2026-11-22": {
    "opp": "MSV Duisburg",
@@ -196,7 +220,9 @@
    "vorbericht": {
     "titel": "FCH WILL BEIM TABELLENZWEITEN DUISBURG NACHLEGEN!",
     "url": "https://www.fch.de/news/fch-will-beim-tabellenzweiten-duisburg-nachlegen.html"
-   }
+   },
+   "pkNach": "VzhN6l4sfeE",
+   "pkVor": "n0dX_td1xMQ"
   }
  },
  "fehler": []
