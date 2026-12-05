@@ -1,0 +1,194 @@
+{
+ "stand": "2026-12-05T18:07Z",
+ "spiele_vorbei": 16,
+ "news_gelesen": 240,
+ "spiele": {
+  "2026-08-09": {
+   "opp": "TSG 1899 Hoffenheim II",
+   "aw": true,
+   "nachbericht": {
+    "titel": "ERFOLGREICHER SAISONAUFTAKT DES FCH – 3:2-SIEG IN HOFFENHEIM",
+    "url": "https://www.fch.de/news/erfolgreicher-saiosnauftakt-des-fch-32-sieg-in-hoffenheim.html"
+   },
+   "zus": "3.204",
+   "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Schuster, Dirkner (78. Fatkic) – Lennemann (88. Hummel), Dietze (46. Brzozowski), Krauß (78. Michaelis) – Voglsammer (66. Karada)",
+   "schiri": "Felix Grund (Haidlfing)",
+   "torfolge": "0:1 (13.) Voglsammer, 1:1 (23.) Zor, 1:2 (33.) Voglsammer, 2:2 (44.) Dedic, 2:3 (51.) Lennemann"
+  },
+  "2026-08-16": {
+   "opp": "SV Waldhof Mannheim",
+   "vorbericht": {
+    "titel": "HANSA ZEIGT MORAL UND HOLT PUNKT GEGEN MANNHEIM",
+    "url": "https://www.fch.de/news/hansa-zeigt-moral-und-holt-punkt-gegen-mannheim.html"
+   },
+   "pkNach": "FQB0qml1ISc",
+   "pkVor": "brDVRn_H2nU"
+  },
+  "2026-08-21": {
+   "opp": "VfB Stuttgart",
+   "vorbericht": {
+    "titel": "DFB-POKAL: HANSA UNTERLIEGT STUTTGART MIT 0:4",
+    "url": "https://www.fch.de/news/dfb-pokal-hansa-unterleigt-stuttgart-mit-04.html"
+   },
+   "pkVor": "oC9dKdk-DQc"
+  },
+  "2026-08-30": {
+   "opp": "1. FC Saarbrücken",
+   "aw": true,
+   "nachbericht": {
+    "titel": "AUSWÄRTSMACHT FCH! 4:2-SIEG IN SAARBRÜCKEN",
+    "url": "https://www.fch.de/news/auswaertsmacht-fch-42-sieg-in-saarbruecken.html"
+   },
+   "zus": "14.600",
+   "xi": "Unbehaun – Bohnert (61. Karada), Carstens, Wallner (80. Gürleyen), Kölle – Dirkner (61. Schuster), Fatkic – Krauß (69. Michaelis) , Kopacz, Dajaku (69. Lennemann) – Voglsammer",
+   "schiri": "Michael Bacher (Rosenheim)",
+   "torfolge": "0:1 (32.) Dajaku, 1:1 (47.) Lee, 1:2 (55.) Carstens, 1:3 (60.) Fatkic/Elfmeter, 1:4 (74.) Wallner, 2:4 (76.) Pick",
+   "vorbericht": {
+    "titel": "HANSA HISTORISCH: NICO NEIDHART IM KESSEL DER EMOTIONEN",
+    "url": "https://www.fch.de/news/hansa-historisch-nico-neidhart-im-kessel-der-emotionen.html"
+   },
+   "pkNach": "XBEXSAlvnDU"
+  },
+  "2026-09-05": {
+   "opp": "SV Wehen Wiesbaden",
+   "vorbericht": {
+    "titel": "SPÄTER AUSGLEICH VERHINDERT ERSTEN HEIMSIEG",
+    "url": "https://www.fch.de/news/spaeter-ausgleich-verhindert-ersten-heimsieg.html"
+   },
+   "pkNach": "VDwyZBH1joQ",
+   "pkVor": "7YrXVfPzOGg"
+  },
+  "2026-09-11": {
+   "opp": "Viktoria Köln",
+   "aw": true,
+   "vorbericht": {
+    "titel": "FCH GEHT IM REGEN VON KÖLN BADEN",
+    "url": "https://www.fch.de/news/fch-geht-im-regen-von-koeln-baden.html"
+   }
+  },
+  "2026-09-16": {
+   "opp": "VfB Stuttgart II",
+   "vorbericht": {
+    "titel": "NACH DER ENTTÄUSCHUNG VON KÖLN – FCH WILL HEIMSIEG ÜBER VFB II",
+    "url": "https://www.fch.de/news/nach-der-schmach-von-koeln-fch-will-heimsieg-ueber-vfb-ii.html"
+   },
+   "pkVor": "oC9dKdk-DQc"
+  },
+  "2026-09-20": {
+   "opp": "Rot-Weiss Essen",
+   "aw": true,
+   "pkVor": "0IHKNyVdkY0",
+   "pkNach": "O7REluElIM4"
+  },
+  "2026-10-10": {
+   "opp": "Würzburger Kickers",
+   "aw": true,
+   "nachbericht": {
+    "titel": "SCHUSTER UND FATKIC SORGEN FÜR 2:0-AUSWÄRTSSIEG IN WÜRZBURG",
+    "url": "https://www.fch.de/news/schuster-und-fatkic-sorgen-fuer-20-auswaertssieg-in-wuerzburg.html"
+   },
+   "zus": "6.099",
+   "xi": "Unbehaun – Kölle, Carstens, Gürleyen, Karada – Fatkic, Schuster (89. Pfanne) – Dajaku (83. Brzozowski), Kopacz (89. Michaelis), Krauß (46. Dietze) – Voglsammer (68. Holten)",
+   "schiri": "Wolfgang Haslberger",
+   "torfolge": "0:1 Marco Schuster (76.), 0:2 Fatkic (90.+3, Elfmeter) Die Interviews nach dem Sieg in Würzburg Die Pressekonferenz nach dem Sieg in Würzburg:",
+   "vorbericht": {
+    "titel": "NEUSTART NACH DER PAUSE: FCH ZU GAST IN WÜRZBURG",
+    "url": "https://www.fch.de/news/neustart-nach-der-pause-fch-zu-gast-in-wuerzburg.html"
+   }
+  },
+  "2026-10-13": {
+   "opp": "SV Meppen",
+   "nachbericht": {
+    "titel": "0:2 GEGEN MEPPEN – FCH VERLIERT BEIM BREITENREITER-HEIMDEBÜT",
+    "url": "https://www.fch.de/news/02-gegen-meppen-fch-verliert-beim-breitenreiter-heimdebuet.html"
+   },
+   "zus": "24.385",
+   "xi": "Unbehaun – Karada, Gürleyen, Carstens, Kölle (79. Brzozowski) – Schuster (79. Dirkner), Fatkic – Kopacz (59. Krauß), Dietze (59. Holten), Dajaku (69. Michaelis) – Voglsammer",
+   "schiri": "Martin Wilke",
+   "torfolge": "0:1 (73.) Rankic, 0:2 (89.) Touglo",
+   "vorbericht": {
+    "titel": "HEIMPREMIERE FÜR BREITENREITER: FCH EMPFÄNGT MEPPEN",
+    "url": "https://www.fch.de/news/heimpremiere-fuer-breitenreiter-fch-empfaengt-meppen.html"
+   }
+  },
+  "2026-10-17": {
+   "opp": "Alemannia Aachen",
+   "aw": true,
+   "nachbericht": {
+    "titel": "FCH BEENDET ENGLISCHE WOCHE MIT 0:2-NIEDERLAGE IN AACHEN",
+    "url": "https://www.fch.de/news/fch-beendet-englische-woche-mit-02-niederlage-in-aachen.html"
+   },
+   "zus": "24.430",
+   "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle (87. Brzozowski) – Fatkic, Dietze (65. Dirkner) – Karada (65. Voglsammer), Kopacz (65. Michaelis), Dajaku (46. Krauß) – Holten",
+   "schiri": "Eric Weisbach",
+   "torfolge": "1:0 (8.) Köster, 2:0 (26.) Scepanik",
+   "vorbericht": {
+    "titel": "AUF NACH AACHEN: FCH WILL NACH MEPPEN-PLEITE WIEDER PUNKTEN",
+    "url": "https://www.fch.de/news/auf-nach-aachen-fch-will-nach-meppen-pleite-wieder-punkten.html"
+   },
+   "pkNach": "JOw5ehGdduQ",
+   "pkVor": "gNLTgkFS_Es"
+  },
+  "2026-10-24": {
+   "opp": "Fortuna Düsseldorf",
+   "nachbericht": {
+    "titel": "HEIMSPIEL GEGEN DÜSSELDORF ENDET 1:1",
+    "url": "https://www.fch.de/news/heimspiel-gegen-duesseldorf-endet-11.html"
+   },
+   "torfolge": "1:0 Voglsammer (44.), 1:1 Slimani (45.+1)",
+   "vorbericht": {
+    "titel": "FCH WILL LIEFERN: FORTUNA DÜSSELDORF ZU GAST IN ROSTOCK",
+    "url": "https://www.fch.de/news/fch-will-liefern-fortuna-duesseldorf-zu-gast-in-rostock.html"
+   },
+   "pkNach": "kmSbXqoRC94",
+   "pkVor": "80KShj4ZSRo"
+  },
+  "2026-10-31": {
+   "opp": "Jahn Regensburg",
+   "aw": true,
+   "nachbericht": {
+    "titel": "TROTZ FÜHRUNG – FCH VERLIERT IN UNTERZAHL 1:2 IN REGENBURG",
+    "url": "https://www.fch.de/news/trotz-fuehrung-fch-verliert-in-unterzahl-12-in-regenburg.html"
+   },
+   "zus": "8.670",
+   "xi": "Klewin – Pfanne, Carstens, Reichardt (60. Krauß) – Karada, Schuster (90. Gürleyen), Fatkic, Kölle (76. Brzozowski) – Dajaku, Michaelis (60. Kopacz) – Voglsammer (76. Kiedl)",
+   "schiri": "Timon Schulz (Hamburg)",
+   "torfolge": "0:1 (11.) Dajaku, 1:1 (49.) Hermes, 2:1 (52.) Bauer",
+   "vorbericht": {
+    "titel": "FCH AUSWÄRTS IN REGENSBURG GEFORDERT",
+    "url": "https://www.fch.de/news/fch-auswaerts-in-regensburg-gefordert.html"
+   }
+  },
+  "2026-11-07": {
+   "opp": "SG Sonnenhof Großaspach",
+   "nachbericht": {
+    "titel": "FCH FEIERT LANGERSEHNTEN ZWEITEN HEIMSIEG!",
+    "url": "https://www.fch.de/news/fch-feiert-langersehnten-zweiten-heimsieg.html"
+   },
+   "torfolge": "1:0 Fatkic (64.), 2:0 Voglsammer (79.), Krauß (90+4.)",
+   "vorbericht": {
+    "titel": "FCH WILL DEN ERSTEN HEIMSIEG GEGEN GROSSASPACH HOLEN!",
+    "url": "https://www.fch.de/news/fch-will-den-ersten-heimsieg-gegen-grossaspach-holen.html"
+   }
+  },
+  "2026-11-22": {
+   "opp": "MSV Duisburg",
+   "aw": true,
+   "nachbericht": {
+    "titel": "TROTZ GUTER LEISTUNG – FCH UNTERLIEGT IN DUISBURG MIT 0:2",
+    "url": "https://www.fch.de/news/trotz-guter-leistung-fch-unterliegt-in-duisburg-mit-02.html"
+   },
+   "zus": "22.046",
+   "xi": "Klewin – Karada, Pfanne, Carstens, Wallner, Bohnert – Schuster (72. Kopacz), Fatkic (72. Dajaku), Dirkner (72. Dietze) – Krauß (56. Lennemann), Voglsammer (46. Kölle)",
+   "schiri": "Konrad Oldhafer",
+   "torfolge": "1:0 Kother (68.), 2:0 Lobinger (90.)",
+   "vorbericht": {
+    "titel": "FCH WILL BEIM TABELLENZWEITEN DUISBURG NACHLEGEN!",
+    "url": "https://www.fch.de/news/fch-will-beim-tabellenzweiten-duisburg-nachlegen.html"
+   }
+  }
+ },
+ "fehler": [
+  "Bericht 2026-09-20: 'ascii' codec can't encode character '\\xe9' in position 14: ordinal not in range(128)"
+ ]
+}
