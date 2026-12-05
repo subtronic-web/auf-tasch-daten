@@ -320,6 +320,10 @@
    "aw": true,
    "highlights": [
     {
+     "name": "NDR / Nordmagazin",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9iNjM0MzY2Mi0zNjQ1LTQzYjQtYjBhMi1lMzg2MmY1NGNjMmQ"
+    },
+    {
      "name": "MAGENTA SPORT",
      "url": "https://www.youtube.com/watch?v=2OkNYLJU2FA"
     },
@@ -363,5 +367,5 @@
    }
   }
  },
- "stand": "2026-12-05T17:40Z"
+ "stand": "2026-12-05T20:15Z"
 }
