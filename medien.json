@@ -1,1 +1,577 @@
-{"fehler": ["fch.de News: URLError: <urlopen error [Errno 101] Network is unreachable>", "FotMob: HTTPError: HTTP Error 401: Unauthorized"], "spiele": {"2026-08-16": {"fotmob": "5905860", "karten": [["H", "Dirkner", "51."], ["A", "Klünter", "56."], ["A", "Thalhammer", "66."], ["A", "Gregório", "72."], ["A", "Asallari", "77."], ["H", "Michaelis", "79."], ["A", "Mickels", "89."], ["A", "Rieckmann", "90.+2"]], "kogge": {"nr": 1, "url": "https://www.fch.de/files/kogge/2026-2027-01.pdf"}, "opp": "SV Waldhof Mannheim", "schiri": "Felix Weller", "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Dirkner (61. Dajaku), Schuster – Lennemann (86. Karada), Krauß (61. Michaelis), Brzozowski (61. Dietze) – Voglsammer (83. Hummel)", "zus": "25.554", "nachbericht": {"titel": "HANSA ZEIGT MORAL UND HOLT PUNKT GEGEN MANNHEIM", "url": "https://www.fch.de/news/hansa-zeigt-moral-und-holt-punkt-gegen-mannheim.html"}, "vorbericht": {"titel": "ENDLICH WIEDER HEIMSPIEL – FCH EMPFÄNGT DEN WALDHOF", "url": "https://www.fch.de/news/endlich-wieder-heimspiel-fch-empfaengt-den-waldhof.html"}, "pkVor": "9FZ4bdGcvHc", "pkNach": "SAm0gvgX5JQ"}, "2026-08-21": {"fotmob": "5750697", "karten": [], "kogge": {"nr": 2, "url": "https://www.fch.de/files/kogge/2026-2027-02.pdf"}, "opp": "VfB Stuttgart", "schiri": "Sascha Stegemann", "xi": "Unbehaun – Pfanne, Gürleyen, Carstens – Bohnert, Kölle – Michaelis, Fatkić, Dietze, Dajaku – Voglsammer", "zus": "27.453", "nachbericht": {"titel": "DFB-POKAL: HANSA UNTERLIEGT STUTTGART MIT 0:4", "url": "https://www.fch.de/news/dfb-pokal-hansa-unterleigt-stuttgart-mit-04.html"}, "vorbericht": {"titel": "ALLE IN WEISS ZUM POKAL – FCH EMPFÄNGT STUTTGART", "url": "https://www.fch.de/news/alle-in-weiss-zum-pokal-fch-empfaengt-stuttgart.html"}, "pkVor": "VwDJtGtXXPs", "pkNach": "y-Ewtuv3kfc"}, "2026-09-05": {"fotmob": "5905880", "karten": [["H", "Bohnert", "42."], ["H", "Dajaku", "49."], ["H", "Carstens", "74."], ["A", "Greilinger", "76."], ["A", "Stehle", "90.+1"], ["H", "Kiedl", "90.+2"]], "kogge": {"nr": 3, "url": "https://www.fch.de/files/kogge/2026-2027-03.pdf"}, "opp": "SV Wehen Wiesbaden", "schiri": "Jonah Besong", "xi": "Unbehaun – Bohnert (74. Kiedl), Carstens, Wallner, Kölle – Fatkić, Dirkner (62. Schuster) – Krauß (87. Lennemann), Kopacz (87. Dietze), Dajaku – Voglsammer (74. Karada)", "zus": "25.447", "nachbericht": {"titel": "SPÄTER AUSGLEICH VERHINDERT ERSTEN HEIMSIEG", "url": "https://www.fch.de/news/spaeter-ausgleich-verhindert-ersten-heimsieg.html"}, "vorbericht": {"titel": "HEIMSPIEL GEGEN SVWW – FCH WILL DEN ERSTEN HEIMSIEG", "url": "https://www.fch.de/news/heimspiel-gegen-svww-fch-will-den-ersten-heimsieg.html"}, "pkVor": "bCUMTIJ5Igw", "pkNach": "StQKzLRh56c"}, "2026-09-16": {"fotmob": "5905901", "karten": [["A", "Lüers", "32."], ["H", "Kölle", "71."]], "kogge": {"nr": 4, "url": "https://www.fch.de/files/kogge/2026-2027-04.pdf"}, "opp": "VfB Stuttgart II", "schiri": "Leonidas Exuzidis", "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle – Schuster, Fatkić – Lennemann (59. Michaelis), Kopacz (69. Dietze), Dajaku (85. Krauß) – Voglsammer (69. Kiedl)", "zus": "22.580", "nachbericht": {"titel": "3:2 GEGEN STUTTGART II: DIETZE SORGT SPÄT FÜR FCH-JUBEL", "url": "https://www.fch.de/news/32-gegen-stuttgart-ii-dietze-sorgt-spaet-fuer-fch-jubel.html"}, "vorbericht": {"titel": "NACH DER ENTTÄUSCHUNG VON KÖLN – FCH WILL HEIMSIEG ÜBER VFB II", "url": "https://www.fch.de/news/nach-der-schmach-von-koeln-fch-will-heimsieg-ueber-vfb-ii.html"}, "pkVor": "-tqfGQEPa00", "pkNach": "z4_iLiIfnf0"}, "2026-10-13": {"fotmob": "5905928", "karten": [["H", "Gürleyen", "2."], ["A", "Prasse", "18."], ["A", "Sprekelmeyer", "29."], ["A", "Fedl", "29."], ["A", "Touglo", "67."], ["H", "Karada", "81."], ["H", "Holten", "90."]], "kogge": {"nr": 5, "url": "https://www.fch.de/files/kogge/2026-2027-05.pdf"}, "opp": "SV Meppen", "schiri": "Martin Wilke", "xi": "Unbehaun – Karada, Gürleyen, Carstens, Kölle (79. Brzozowski) – Schuster (79. Dirkner), Fatkić – Kopacz (59. Krauß), Dietze (59. Holten), Dajaku (69. Michaelis) – Voglsammer", "zus": "24.385", "nachbericht": {"titel": "0:2 GEGEN MEPPEN – FCH VERLIERT BEIM BREITENREITER-HEIMDEBÜT", "url": "https://www.fch.de/news/02-gegen-meppen-fch-verliert-beim-breitenreiter-heimdebuet.html"}, "torfolge": "0:1 (73.) Rankic, 0:2 (89.) Touglo", "vorbericht": {"titel": "HEIMPREMIERE FÜR BREITENREITER: FCH EMPFÄNGT MEPPEN", "url": "https://www.fch.de/news/heimpremiere-fuer-breitenreiter-fch-empfaengt-meppen.html"}, "pkVor": "AxuvEfZ54xg", "pkNach": "bJwyQcR4Qyo"}, "2026-10-24": {"fotmob": "5905948", "karten": [["A", "Oberdorf", "61."], ["A", "Bornschein", "63."], ["H", "Dietze", "70."], ["H", "Wallner", "71."]], "kogge": {"nr": 6, "url": "https://www.fch.de/files/kogge/2026-2027-06.pdf"}, "opp": "Fortuna Düsseldorf", "schiri": "Lars Erbst", "xi": "Klewin – Carstens, Pfanne, Wallner (75. Krauß) – Karada, Fatkić, Schuster, Kölle – Michaelis (66. Dietze), Voglsammer (85. Kiedl), Dajaku (85. Bock)", "zus": "25.762", "nachbericht": {"titel": "HEIMSPIEL GEGEN DÜSSELDORF ENDET 1:1", "url": "https://www.fch.de/news/heimspiel-gegen-duesseldorf-endet-11.html"}, "torfolge": "1:0 Voglsammer (44.), 1:1 Slimani (45.+1)", "vorbericht": {"titel": "FCH WILL LIEFERN: FORTUNA DÜSSELDORF ZU GAST IN ROSTOCK", "url": "https://www.fch.de/news/fch-will-liefern-fortuna-duesseldorf-zu-gast-in-rostock.html"}, "pkVor": "A-SJ4Jtrq2o", "pkNach": "J28tuqHlxlE"}, "2026-11-07": {"fotmob": "5905968", "karten": [["A", "Maier", "48."], ["A", "Celiktas", "56."], ["A", "Celiktas", "62.", "gr"], ["H", "Wallner", "75."], ["A", "Eisele", "86."], ["A", "Molinari", "88."]], "kogge": {"nr": 7, "url": "https://www.fch.de/files/kogge/2026-2027-07.pdf"}, "opp": "SG Sonnenhof Großaspach", "schiri": "Lennart Kernchen", "xi": "Klewin – Carstens, Pfanne, Wallner – Karada (84. Bohnert), Schuster (89. Michaelis), Dirkner, Kölle (46. Brzozowski) – Kopacz (46. Krauß), Fatkić – Voglsammer (84. Lennemann)", "zus": "22.930", "nachbericht": {"titel": "FCH FEIERT LANGERSEHNTEN ZWEITEN HEIMSIEG!", "url": "https://www.fch.de/news/fch-feiert-langersehnten-zweiten-heimsieg.html"}, "torfolge": "1:0 Fatkic (64.), 2:0 Voglsammer (79.), Krauß (90+4.)", "vorbericht": {"titel": "FCH WILL DEN ERSTEN HEIMSIEG GEGEN GROSSASPACH HOLEN!", "url": "https://www.fch.de/news/fch-will-den-ersten-heimsieg-gegen-grossaspach-holen.html"}, "pkVor": "Uvw_hG4dbRw", "pkNach": "bR7pW70fIg4"}, "2026-11-22": {"aw": true, "opp": "MSV Duisburg", "nachbericht": {"titel": "TROTZ GUTER LEISTUNG – FCH UNTERLIEGT IN DUISBURG MIT 0:2", "url": "https://www.fch.de/news/trotz-guter-leistung-fch-unterliegt-in-duisburg-mit-02.html"}, "zus": "22.046", "xi": "Klewin – Karada, Pfanne, Carstens, Wallner, Bohnert – Schuster (72. Kopacz), Fatkic (72. Dajaku), Dirkner (72. Dietze) – Krauß (56. Lennemann), Voglsammer (46. Kölle)", "schiri": "Konrad Oldhafer", "torfolge": "1:0 Kother (68.), 2:0 Lobinger (90.)", "vorbericht": {"titel": "FCH WILL BEIM TABELLENZWEITEN DUISBURG NACHLEGEN!", "url": "https://www.fch.de/news/fch-will-beim-tabellenzweiten-duisburg-nachlegen.html"}, "pkVor": "n0dX_td1xMQ", "pkNach": "VzhN6l4sfeE"}, "2026-11-27": {"fotmob": "5905989", "highlights": [{"name": "NDR / Nordmagazin", "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9iNDY4NGEzNS1lNThkLTRkNDAtOGVjMi03ZDdkNzIzMGQ4NjY"}, {"name": "Sportschau / ARD", "url": "https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvOTMyYTE4ZGItN2IxMC00NzY5LWIwMmQtNzU4NzFmNGUzZDQ5"}, {"name": "MAGENTA SPORT", "url": "https://www.youtube.com/watch?v=AD1bolNSCus"}, {"name": "Sky Sport", "url": "https://www.youtube.com/watch?v=FL4R5FhOrZA"}], "karten": [["A", "Wardak", "61."], ["A", "Paldino", "79."]], "kogge": {"nr": 8, "url": "https://www.fch.de/files/kogge/2026-2027-08.pdf"}, "nachbericht": {"titel": "FCH FÄHRT SOUVERÄNEN SIEG GEGEN HAVELSE EIN", "url": "https://www.fch.de/news/fch-faehrt-souveraenen-sieg-gegen-havelse-ein.html"}, "opp": "TSV Havelse", "pkNach": "24atq9mIAok", "pkVor": "oax_5FxG74c", "schiri": "Simon Schreiner", "shop": "https://tickets.fc-hansa.de/shops/103/events/2399", "torfolge": "1:0 Kopzc (23.), 2:0 Voglsammer (56.)", "vorbericht": {"titel": "FCH WILL GEGEN HAVELSE DEN ZWEITEN HEIMSIEG IN FOLGE!", "url": "https://www.fch.de/news/fch-will-gegen-havelse-den-zweiten-heimsieg-in-folge.html"}, "xi": "Klewin – Karada, Carstens, Pfanne, Kölle – Dietze (80. Schuster), Fatkić, Dirkner (78. Michaelis) – Kopacz (90. Brzozowski), Voglsammer (82. Kiedl), Dajaku (82. Krauß)", "zus": "23.538"}, "2026-12-05": {"aw": true, "highlights": [{"name": "NDR / Nordmagazin", "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9iNjM0MzY2Mi0zNjQ1LTQzYjQtYjBhMi1lMzg2MmY1NGNjMmQ"}, {"name": "MAGENTA SPORT", "url": "https://www.youtube.com/watch?v=2OkNYLJU2FA"}, {"name": "Sky Sport", "url": "https://www.youtube.com/watch?v=Ib253VQj_pA"}], "nachbericht": {"titel": "ZWEITER FCH-SIEG IN SERIE – 2:1-ERFOLG BEI FORTUNA KÖLN", "url": "https://www.fch.de/news/zweiter-fch-sieg-in-serie-21-erfolg-bei-fortuna-koeln.html"}, "opp": "Fortuna Köln", "pkNach": "RJ7QaB1A1-c", "pkVor": "N6DvOrwmR2I", "schiri": "Yannick Sager", "torfolge": "0:1 (14.) Dirkner, 0:2 (23.) Pfanne, 1:2 (50.) Najar", "vorbericht": {"titel": "LETZTE AUSWÄRTSTOUR DES JAHRES – FCH WILL IN KÖLN PUNKTEN!", "url": "https://www.fch.de/news/letzte-auswaertstour-des-jahres-fch-will-in-koeln-punkten.html"}, "xi": "Klewin – Karada (46. Bohnert), Pfanne, Carstens, Kölle – Dirkner (80. Gürleyen), Fatkic – Kopacz (64. Michaelis), Dietze (64. Schuster), Dajaku (73. Krauß) – Voglsammer", "zus": "5.310"}, "2026-12-13": {"opp": "SC Verl", "shop": "https://tickets.fc-hansa.de/shops/103/events/2400", "vvk": {"free": "2026-11-13", "mem": "2026-11-11", "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"}}, "2026-12-19": {"opp": "SC Preußen Münster", "shop": "https://tickets.fc-hansa.de/shops/103/events/2401", "vvk": {"free": "2026-11-13", "mem": "2026-11-11", "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"}}, "2026-08-09": {"opp": "TSG 1899 Hoffenheim II", "aw": true, "nachbericht": {"titel": "ERFOLGREICHER SAISONAUFTAKT DES FCH – 3:2-SIEG IN HOFFENHEIM", "url": "https://www.fch.de/news/erfolgreicher-saiosnauftakt-des-fch-32-sieg-in-hoffenheim.html"}, "zus": "3.204", "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Schuster, Dirkner (78. Fatkic) – Lennemann (88. Hummel), Dietze (46. Brzozowski), Krauß (78. Michaelis) – Voglsammer (66. Karada)", "schiri": "Felix Grund (Haidlfing)", "torfolge": "0:1 (13.) Voglsammer, 1:1 (23.) Zor, 1:2 (33.) Voglsammer, 2:2 (44.) Dedic, 2:3 (51.) Lennemann", "pkVor": "W_H_h7w2ToQ", "pkNach": "8cGzVzb2m5M"}, "2026-08-30": {"opp": "1. FC Saarbrücken", "aw": true, "nachbericht": {"titel": "AUSWÄRTSMACHT FCH! 4:2-SIEG IN SAARBRÜCKEN", "url": "https://www.fch.de/news/auswaertsmacht-fch-42-sieg-in-saarbruecken.html"}, "zus": "14.600", "xi": "Unbehaun – Bohnert (61. Karada), Carstens, Wallner (80. Gürleyen), Kölle – Dirkner (61. Schuster), Fatkic – Krauß (69. Michaelis) , Kopacz, Dajaku (69. Lennemann) – Voglsammer", "schiri": "Michael Bacher (Rosenheim)", "torfolge": "0:1 (32.) Dajaku, 1:1 (47.) Lee, 1:2 (55.) Carstens, 1:3 (60.) Fatkic/Elfmeter, 1:4 (74.) Wallner, 2:4 (76.) Pick", "vorbericht": {"titel": "HANSA HISTORISCH: NICO NEIDHART IM KESSEL DER EMOTIONEN", "url": "https://www.fch.de/news/hansa-historisch-nico-neidhart-im-kessel-der-emotionen.html"}, "pkVor": "5jp-FmWFONM", "pkNach": "VdoUVU55m_0"}, "2026-09-11": {"opp": "Viktoria Köln", "aw": true, "nachbericht": {"titel": "FCH GEHT IM REGEN VON KÖLN BADEN", "url": "https://www.fch.de/news/fch-geht-im-regen-von-koeln-baden.html"}, "vorbericht": {"titel": "IN KÖLN AUSWÄRTSSERIE FORTSETZEN", "url": "https://www.fch.de/news/unter-flutlicht-in-koeln-auswaertsserie-fortsetzen.html"}, "pkVor": "g1I6db0i1PY", "pkNach": "5OsXxw7ZTFo"}, "2026-09-20": {"opp": "Rot-Weiss Essen", "aw": true, "nachbericht": {"titel": "KRAUSS TRIFFT FÜR HANSA – FCH HOLT PUNKT IN ESSEN", "url": "https://www.fch.de/news/krauss-trifft-fuer-hansa-fch-holt-punkt-in-essen.html"}, "zus": "19.000", "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle – Schuster, Fatkic – Krauß (90.+3 Wallner), Dietze (76. Brzozowski), Dajaku (46. Kopacz) – Kiedl (61. Voglsammer)", "schiri": "Luks Benen (Nordhorn)", "torfolge": "0:1 Krauß (54.), 1:1 Telalovic (89.)", "vorbericht": {"titel": "VOLLE HÜTTE AN DER HAFENSTRASSE – FCH ZU GAST IN ESSEN", "url": "https://www.fch.de/news/volle-huette-an-der-hafenstrasse-fch-zu-gast-in-essen.html"}, "pkVor": "ppOY0-9ZX1I", "pkNach": "reoUU6IxvI8"}, "2026-10-10": {"opp": "Würzburger Kickers", "aw": true, "nachbericht": {"titel": "SCHUSTER UND FATKIC SORGEN FÜR 2:0-AUSWÄRTSSIEG IN WÜRZBURG", "url": "https://www.fch.de/news/schuster-und-fatkic-sorgen-fuer-20-auswaertssieg-in-wuerzburg.html"}, "zus": "6.099", "xi": "Unbehaun – Kölle, Carstens, Gürleyen, Karada – Fatkic, Schuster (89. Pfanne) – Dajaku (83. Brzozowski), Kopacz (89. Michaelis), Krauß (46. Dietze) – Voglsammer (68. Holten)", "schiri": "Wolfgang Haslberger", "torfolge": "0:1 Marco Schuster (76.), 0:2 Fatkic (90.+3, Elfmeter) Die Interviews nach dem Sieg in Würzburg Die Pressekonferenz nach dem Sieg in Würzburg:", "vorbericht": {"titel": "NEUSTART NACH DER PAUSE: FCH ZU GAST IN WÜRZBURG", "url": "https://www.fch.de/news/neustart-nach-der-pause-fch-zu-gast-in-wuerzburg.html"}, "pkVor": "X3tBYz5qAWs", "pkNach": "KzRCZJZ-znY"}, "2026-10-17": {"opp": "Alemannia Aachen", "aw": true, "nachbericht": {"titel": "FCH BEENDET ENGLISCHE WOCHE MIT 0:2-NIEDERLAGE IN AACHEN", "url": "https://www.fch.de/news/fch-beendet-englische-woche-mit-02-niederlage-in-aachen.html"}, "zus": "24.430", "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle (87. Brzozowski) – Fatkic, Dietze (65. Dirkner) – Karada (65. Voglsammer), Kopacz (65. Michaelis), Dajaku (46. Krauß) – Holten", "schiri": "Eric Weisbach", "torfolge": "1:0 (8.) Köster, 2:0 (26.) Scepanik", "vorbericht": {"titel": "AUF NACH AACHEN: FCH WILL NACH MEPPEN-PLEITE WIEDER PUNKTEN", "url": "https://www.fch.de/news/auf-nach-aachen-fch-will-nach-meppen-pleite-wieder-punkten.html"}, "pkVor": "xZ-ZncQy2-w", "pkNach": "bHfm7ysw5ik"}, "2026-10-31": {"opp": "Jahn Regensburg", "aw": true, "nachbericht": {"titel": "TROTZ FÜHRUNG – FCH VERLIERT IN UNTERZAHL 1:2 IN REGENBURG", "url": "https://www.fch.de/news/trotz-fuehrung-fch-verliert-in-unterzahl-12-in-regenburg.html"}, "zus": "8.670", "xi": "Klewin – Pfanne, Carstens, Reichardt (60. Krauß) – Karada, Schuster (90. Gürleyen), Fatkic, Kölle (76. Brzozowski) – Dajaku, Michaelis (60. Kopacz) – Voglsammer (76. Kiedl)", "schiri": "Timon Schulz (Hamburg)", "torfolge": "0:1 (11.) Dajaku, 1:1 (49.) Hermes, 2:1 (52.) Bauer", "vorbericht": {"titel": "FCH AUSWÄRTS IN REGENSBURG GEFORDERT", "url": "https://www.fch.de/news/fch-auswaerts-in-regensburg-gefordert.html"}, "pkVor": "4lRXrK-Rwr0", "pkNach": "-OXL2g-ZmSk"}}, "stand": "2026-12-05T23:24Z"}
+{
+ "fehler": [
+  "fch.de News: URLError: <urlopen error [Errno 101] Network is unreachable>",
+  "FotMob: HTTPError: HTTP Error 401: Unauthorized"
+ ],
+ "spiele": {
+  "2026-08-09": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "ERFOLGREICHER SAISONAUFTAKT DES FCH – 3:2-SIEG IN HOFFENHEIM",
+    "url": "https://www.fch.de/news/erfolgreicher-saiosnauftakt-des-fch-32-sieg-in-hoffenheim.html"
+   },
+   "opp": "TSG 1899 Hoffenheim II",
+   "pkNach": "8cGzVzb2m5M",
+   "pkVor": "W_H_h7w2ToQ",
+   "schiri": "Felix Grund (Haidlfing)",
+   "torfolge": "0:1 (13.) Voglsammer, 1:1 (23.) Zor, 1:2 (33.) Voglsammer, 2:2 (44.) Dedic, 2:3 (51.) Lennemann",
+   "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Schuster, Dirkner (78. Fatkic) – Lennemann (88. Hummel), Dietze (46. Brzozowski), Krauß (78. Michaelis) – Voglsammer (66. Karada)",
+   "zus": "3.204"
+  },
+  "2026-08-16": {
+   "fotmob": "5905860",
+   "karten": [
+    [
+     "H",
+     "Dirkner",
+     "51."
+    ],
+    [
+     "A",
+     "Klünter",
+     "56."
+    ],
+    [
+     "A",
+     "Thalhammer",
+     "66."
+    ],
+    [
+     "A",
+     "Gregório",
+     "72."
+    ],
+    [
+     "A",
+     "Asallari",
+     "77."
+    ],
+    [
+     "H",
+     "Michaelis",
+     "79."
+    ],
+    [
+     "A",
+     "Mickels",
+     "89."
+    ],
+    [
+     "A",
+     "Rieckmann",
+     "90.+2"
+    ]
+   ],
+   "kogge": {
+    "nr": 1,
+    "url": "https://www.fch.de/files/kogge/2026-2027-01.pdf"
+   },
+   "nachbericht": {
+    "titel": "HANSA ZEIGT MORAL UND HOLT PUNKT GEGEN MANNHEIM",
+    "url": "https://www.fch.de/news/hansa-zeigt-moral-und-holt-punkt-gegen-mannheim.html"
+   },
+   "opp": "SV Waldhof Mannheim",
+   "pkNach": "SAm0gvgX5JQ",
+   "pkVor": "9FZ4bdGcvHc",
+   "schiri": "Felix Weller",
+   "vorbericht": {
+    "titel": "ENDLICH WIEDER HEIMSPIEL – FCH EMPFÄNGT DEN WALDHOF",
+    "url": "https://www.fch.de/news/endlich-wieder-heimspiel-fch-empfaengt-den-waldhof.html"
+   },
+   "xi": "Unbehaun – Bohnert, Carstens, Wallner, Kölle – Dirkner (61. Dajaku), Schuster – Lennemann (86. Karada), Krauß (61. Michaelis), Brzozowski (61. Dietze) – Voglsammer (83. Hummel)",
+   "zus": "25.554"
+  },
+  "2026-08-21": {
+   "fotmob": "5750697",
+   "karten": [],
+   "kogge": {
+    "nr": 2,
+    "url": "https://www.fch.de/files/kogge/2026-2027-02.pdf"
+   },
+   "nachbericht": {
+    "titel": "DFB-POKAL: HANSA UNTERLIEGT STUTTGART MIT 0:4",
+    "url": "https://www.fch.de/news/dfb-pokal-hansa-unterleigt-stuttgart-mit-04.html"
+   },
+   "opp": "VfB Stuttgart",
+   "pkNach": "y-Ewtuv3kfc",
+   "pkVor": "VwDJtGtXXPs",
+   "schiri": "Sascha Stegemann",
+   "vorbericht": {
+    "titel": "ALLE IN WEISS ZUM POKAL – FCH EMPFÄNGT STUTTGART",
+    "url": "https://www.fch.de/news/alle-in-weiss-zum-pokal-fch-empfaengt-stuttgart.html"
+   },
+   "xi": "Unbehaun – Pfanne, Gürleyen, Carstens – Bohnert, Kölle – Michaelis, Fatkić, Dietze, Dajaku – Voglsammer",
+   "zus": "27.453"
+  },
+  "2026-08-30": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "AUSWÄRTSMACHT FCH! 4:2-SIEG IN SAARBRÜCKEN",
+    "url": "https://www.fch.de/news/auswaertsmacht-fch-42-sieg-in-saarbruecken.html"
+   },
+   "opp": "1. FC Saarbrücken",
+   "pkNach": "VdoUVU55m_0",
+   "pkVor": "5jp-FmWFONM",
+   "schiri": "Michael Bacher (Rosenheim)",
+   "torfolge": "0:1 (32.) Dajaku, 1:1 (47.) Lee, 1:2 (55.) Carstens, 1:3 (60.) Fatkic/Elfmeter, 1:4 (74.) Wallner, 2:4 (76.) Pick",
+   "vorbericht": {
+    "titel": "HANSA HISTORISCH: NICO NEIDHART IM KESSEL DER EMOTIONEN",
+    "url": "https://www.fch.de/news/hansa-historisch-nico-neidhart-im-kessel-der-emotionen.html"
+   },
+   "xi": "Unbehaun – Bohnert (61. Karada), Carstens, Wallner (80. Gürleyen), Kölle – Dirkner (61. Schuster), Fatkic – Krauß (69. Michaelis) , Kopacz, Dajaku (69. Lennemann) – Voglsammer",
+   "zus": "14.600"
+  },
+  "2026-09-05": {
+   "fotmob": "5905880",
+   "karten": [
+    [
+     "H",
+     "Bohnert",
+     "42."
+    ],
+    [
+     "H",
+     "Dajaku",
+     "49."
+    ],
+    [
+     "H",
+     "Carstens",
+     "74."
+    ],
+    [
+     "A",
+     "Greilinger",
+     "76."
+    ],
+    [
+     "A",
+     "Stehle",
+     "90.+1"
+    ],
+    [
+     "H",
+     "Kiedl",
+     "90.+2"
+    ]
+   ],
+   "kogge": {
+    "nr": 3,
+    "url": "https://www.fch.de/files/kogge/2026-2027-03.pdf"
+   },
+   "nachbericht": {
+    "titel": "SPÄTER AUSGLEICH VERHINDERT ERSTEN HEIMSIEG",
+    "url": "https://www.fch.de/news/spaeter-ausgleich-verhindert-ersten-heimsieg.html"
+   },
+   "opp": "SV Wehen Wiesbaden",
+   "pkNach": "StQKzLRh56c",
+   "pkVor": "bCUMTIJ5Igw",
+   "schiri": "Jonah Besong",
+   "vorbericht": {
+    "titel": "HEIMSPIEL GEGEN SVWW – FCH WILL DEN ERSTEN HEIMSIEG",
+    "url": "https://www.fch.de/news/heimspiel-gegen-svww-fch-will-den-ersten-heimsieg.html"
+   },
+   "xi": "Unbehaun – Bohnert (74. Kiedl), Carstens, Wallner, Kölle – Fatkić, Dirkner (62. Schuster) – Krauß (87. Lennemann), Kopacz (87. Dietze), Dajaku – Voglsammer (74. Karada)",
+   "zus": "25.447"
+  },
+  "2026-09-11": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "FCH GEHT IM REGEN VON KÖLN BADEN",
+    "url": "https://www.fch.de/news/fch-geht-im-regen-von-koeln-baden.html"
+   },
+   "opp": "Viktoria Köln",
+   "pkNach": "5OsXxw7ZTFo",
+   "pkVor": "g1I6db0i1PY",
+   "vorbericht": {
+    "titel": "IN KÖLN AUSWÄRTSSERIE FORTSETZEN",
+    "url": "https://www.fch.de/news/unter-flutlicht-in-koeln-auswaertsserie-fortsetzen.html"
+   }
+  },
+  "2026-09-16": {
+   "fotmob": "5905901",
+   "karten": [
+    [
+     "A",
+     "Lüers",
+     "32."
+    ],
+    [
+     "H",
+     "Kölle",
+     "71."
+    ]
+   ],
+   "kogge": {
+    "nr": 4,
+    "url": "https://www.fch.de/files/kogge/2026-2027-04.pdf"
+   },
+   "nachbericht": {
+    "titel": "3:2 GEGEN STUTTGART II: DIETZE SORGT SPÄT FÜR FCH-JUBEL",
+    "url": "https://www.fch.de/news/32-gegen-stuttgart-ii-dietze-sorgt-spaet-fuer-fch-jubel.html"
+   },
+   "opp": "VfB Stuttgart II",
+   "pkNach": "z4_iLiIfnf0",
+   "pkVor": "-tqfGQEPa00",
+   "schiri": "Leonidas Exuzidis",
+   "vorbericht": {
+    "titel": "NACH DER ENTTÄUSCHUNG VON KÖLN – FCH WILL HEIMSIEG ÜBER VFB II",
+    "url": "https://www.fch.de/news/nach-der-schmach-von-koeln-fch-will-heimsieg-ueber-vfb-ii.html"
+   },
+   "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle – Schuster, Fatkić – Lennemann (59. Michaelis), Kopacz (69. Dietze), Dajaku (85. Krauß) – Voglsammer (69. Kiedl)",
+   "zus": "22.580"
+  },
+  "2026-09-20": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "KRAUSS TRIFFT FÜR HANSA – FCH HOLT PUNKT IN ESSEN",
+    "url": "https://www.fch.de/news/krauss-trifft-fuer-hansa-fch-holt-punkt-in-essen.html"
+   },
+   "opp": "Rot-Weiss Essen",
+   "pkNach": "reoUU6IxvI8",
+   "pkVor": "ppOY0-9ZX1I",
+   "schiri": "Luks Benen (Nordhorn)",
+   "torfolge": "0:1 Krauß (54.), 1:1 Telalovic (89.)",
+   "vorbericht": {
+    "titel": "VOLLE HÜTTE AN DER HAFENSTRASSE – FCH ZU GAST IN ESSEN",
+    "url": "https://www.fch.de/news/volle-huette-an-der-hafenstrasse-fch-zu-gast-in-essen.html"
+   },
+   "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle – Schuster, Fatkic – Krauß (90.+3 Wallner), Dietze (76. Brzozowski), Dajaku (46. Kopacz) – Kiedl (61. Voglsammer)",
+   "zus": "19.000"
+  },
+  "2026-10-10": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "SCHUSTER UND FATKIC SORGEN FÜR 2:0-AUSWÄRTSSIEG IN WÜRZBURG",
+    "url": "https://www.fch.de/news/schuster-und-fatkic-sorgen-fuer-20-auswaertssieg-in-wuerzburg.html"
+   },
+   "opp": "Würzburger Kickers",
+   "pkNach": "KzRCZJZ-znY",
+   "pkVor": "X3tBYz5qAWs",
+   "schiri": "Wolfgang Haslberger",
+   "torfolge": "0:1 Marco Schuster (76.), 0:2 Fatkic (90.+3, Elfmeter) Die Interviews nach dem Sieg in Würzburg Die Pressekonferenz nach dem Sieg in Würzburg:",
+   "vorbericht": {
+    "titel": "NEUSTART NACH DER PAUSE: FCH ZU GAST IN WÜRZBURG",
+    "url": "https://www.fch.de/news/neustart-nach-der-pause-fch-zu-gast-in-wuerzburg.html"
+   },
+   "xi": "Unbehaun – Kölle, Carstens, Gürleyen, Karada – Fatkic, Schuster (89. Pfanne) – Dajaku (83. Brzozowski), Kopacz (89. Michaelis), Krauß (46. Dietze) – Voglsammer (68. Holten)",
+   "zus": "6.099"
+  },
+  "2026-10-13": {
+   "fotmob": "5905928",
+   "karten": [
+    [
+     "H",
+     "Gürleyen",
+     "2."
+    ],
+    [
+     "A",
+     "Prasse",
+     "18."
+    ],
+    [
+     "A",
+     "Sprekelmeyer",
+     "29."
+    ],
+    [
+     "A",
+     "Fedl",
+     "29."
+    ],
+    [
+     "A",
+     "Touglo",
+     "67."
+    ],
+    [
+     "H",
+     "Karada",
+     "81."
+    ],
+    [
+     "H",
+     "Holten",
+     "90."
+    ]
+   ],
+   "kogge": {
+    "nr": 5,
+    "url": "https://www.fch.de/files/kogge/2026-2027-05.pdf"
+   },
+   "nachbericht": {
+    "titel": "0:2 GEGEN MEPPEN – FCH VERLIERT BEIM BREITENREITER-HEIMDEBÜT",
+    "url": "https://www.fch.de/news/02-gegen-meppen-fch-verliert-beim-breitenreiter-heimdebuet.html"
+   },
+   "opp": "SV Meppen",
+   "pkNach": "bJwyQcR4Qyo",
+   "pkVor": "AxuvEfZ54xg",
+   "schiri": "Martin Wilke",
+   "torfolge": "0:1 (73.) Rankic, 0:2 (89.) Touglo",
+   "vorbericht": {
+    "titel": "HEIMPREMIERE FÜR BREITENREITER: FCH EMPFÄNGT MEPPEN",
+    "url": "https://www.fch.de/news/heimpremiere-fuer-breitenreiter-fch-empfaengt-meppen.html"
+   },
+   "xi": "Unbehaun – Karada, Gürleyen, Carstens, Kölle (79. Brzozowski) – Schuster (79. Dirkner), Fatkić – Kopacz (59. Krauß), Dietze (59. Holten), Dajaku (69. Michaelis) – Voglsammer",
+   "zus": "24.385"
+  },
+  "2026-10-17": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "FCH BEENDET ENGLISCHE WOCHE MIT 0:2-NIEDERLAGE IN AACHEN",
+    "url": "https://www.fch.de/news/fch-beendet-englische-woche-mit-02-niederlage-in-aachen.html"
+   },
+   "opp": "Alemannia Aachen",
+   "pkNach": "bHfm7ysw5ik",
+   "pkVor": "xZ-ZncQy2-w",
+   "schiri": "Eric Weisbach",
+   "torfolge": "1:0 (8.) Köster, 2:0 (26.) Scepanik",
+   "vorbericht": {
+    "titel": "AUF NACH AACHEN: FCH WILL NACH MEPPEN-PLEITE WIEDER PUNKTEN",
+    "url": "https://www.fch.de/news/auf-nach-aachen-fch-will-nach-meppen-pleite-wieder-punkten.html"
+   },
+   "xi": "Unbehaun – Bohnert, Gürleyen, Carstens, Kölle (87. Brzozowski) – Fatkic, Dietze (65. Dirkner) – Karada (65. Voglsammer), Kopacz (65. Michaelis), Dajaku (46. Krauß) – Holten",
+   "zus": "24.430"
+  },
+  "2026-10-24": {
+   "fotmob": "5905948",
+   "karten": [
+    [
+     "A",
+     "Oberdorf",
+     "61."
+    ],
+    [
+     "A",
+     "Bornschein",
+     "63."
+    ],
+    [
+     "H",
+     "Dietze",
+     "70."
+    ],
+    [
+     "H",
+     "Wallner",
+     "71."
+    ]
+   ],
+   "kogge": {
+    "nr": 6,
+    "url": "https://www.fch.de/files/kogge/2026-2027-06.pdf"
+   },
+   "nachbericht": {
+    "titel": "HEIMSPIEL GEGEN DÜSSELDORF ENDET 1:1",
+    "url": "https://www.fch.de/news/heimspiel-gegen-duesseldorf-endet-11.html"
+   },
+   "opp": "Fortuna Düsseldorf",
+   "pkNach": "J28tuqHlxlE",
+   "pkVor": "A-SJ4Jtrq2o",
+   "schiri": "Lars Erbst",
+   "torfolge": "1:0 Voglsammer (44.), 1:1 Slimani (45.+1)",
+   "vorbericht": {
+    "titel": "FCH WILL LIEFERN: FORTUNA DÜSSELDORF ZU GAST IN ROSTOCK",
+    "url": "https://www.fch.de/news/fch-will-liefern-fortuna-duesseldorf-zu-gast-in-rostock.html"
+   },
+   "xi": "Klewin – Carstens, Pfanne, Wallner (75. Krauß) – Karada, Fatkić, Schuster, Kölle – Michaelis (66. Dietze), Voglsammer (85. Kiedl), Dajaku (85. Bock)",
+   "zus": "25.762"
+  },
+  "2026-10-31": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "TROTZ FÜHRUNG – FCH VERLIERT IN UNTERZAHL 1:2 IN REGENBURG",
+    "url": "https://www.fch.de/news/trotz-fuehrung-fch-verliert-in-unterzahl-12-in-regenburg.html"
+   },
+   "opp": "Jahn Regensburg",
+   "pkNach": "-OXL2g-ZmSk",
+   "pkVor": "4lRXrK-Rwr0",
+   "schiri": "Timon Schulz (Hamburg)",
+   "torfolge": "0:1 (11.) Dajaku, 1:1 (49.) Hermes, 2:1 (52.) Bauer",
+   "vorbericht": {
+    "titel": "FCH AUSWÄRTS IN REGENSBURG GEFORDERT",
+    "url": "https://www.fch.de/news/fch-auswaerts-in-regensburg-gefordert.html"
+   },
+   "xi": "Klewin – Pfanne, Carstens, Reichardt (60. Krauß) – Karada, Schuster (90. Gürleyen), Fatkic, Kölle (76. Brzozowski) – Dajaku, Michaelis (60. Kopacz) – Voglsammer (76. Kiedl)",
+   "zus": "8.670"
+  },
+  "2026-11-07": {
+   "fotmob": "5905968",
+   "karten": [
+    [
+     "A",
+     "Maier",
+     "48."
+    ],
+    [
+     "A",
+     "Celiktas",
+     "56."
+    ],
+    [
+     "A",
+     "Celiktas",
+     "62.",
+     "gr"
+    ],
+    [
+     "H",
+     "Wallner",
+     "75."
+    ],
+    [
+     "A",
+     "Eisele",
+     "86."
+    ],
+    [
+     "A",
+     "Molinari",
+     "88."
+    ]
+   ],
+   "kogge": {
+    "nr": 7,
+    "url": "https://www.fch.de/files/kogge/2026-2027-07.pdf"
+   },
+   "nachbericht": {
+    "titel": "FCH FEIERT LANGERSEHNTEN ZWEITEN HEIMSIEG!",
+    "url": "https://www.fch.de/news/fch-feiert-langersehnten-zweiten-heimsieg.html"
+   },
+   "opp": "SG Sonnenhof Großaspach",
+   "pkNach": "bR7pW70fIg4",
+   "pkVor": "Uvw_hG4dbRw",
+   "schiri": "Lennart Kernchen",
+   "torfolge": "1:0 Fatkic (64.), 2:0 Voglsammer (79.), Krauß (90+4.)",
+   "vorbericht": {
+    "titel": "FCH WILL DEN ERSTEN HEIMSIEG GEGEN GROSSASPACH HOLEN!",
+    "url": "https://www.fch.de/news/fch-will-den-ersten-heimsieg-gegen-grossaspach-holen.html"
+   },
+   "xi": "Klewin – Carstens, Pfanne, Wallner – Karada (84. Bohnert), Schuster (89. Michaelis), Dirkner, Kölle (46. Brzozowski) – Kopacz (46. Krauß), Fatkić – Voglsammer (84. Lennemann)",
+   "zus": "22.930"
+  },
+  "2026-11-22": {
+   "aw": true,
+   "nachbericht": {
+    "titel": "TROTZ GUTER LEISTUNG – FCH UNTERLIEGT IN DUISBURG MIT 0:2",
+    "url": "https://www.fch.de/news/trotz-guter-leistung-fch-unterliegt-in-duisburg-mit-02.html"
+   },
+   "opp": "MSV Duisburg",
+   "pkNach": "VzhN6l4sfeE",
+   "pkVor": "n0dX_td1xMQ",
+   "schiri": "Konrad Oldhafer",
+   "torfolge": "1:0 Kother (68.), 2:0 Lobinger (90.)",
+   "vorbericht": {
+    "titel": "FCH WILL BEIM TABELLENZWEITEN DUISBURG NACHLEGEN!",
+    "url": "https://www.fch.de/news/fch-will-beim-tabellenzweiten-duisburg-nachlegen.html"
+   },
+   "xi": "Klewin – Karada, Pfanne, Carstens, Wallner, Bohnert – Schuster (72. Kopacz), Fatkic (72. Dajaku), Dirkner (72. Dietze) – Krauß (56. Lennemann), Voglsammer (46. Kölle)",
+   "zus": "22.046"
+  },
+  "2026-11-27": {
+   "fotmob": "5905989",
+   "highlights": [
+    {
+     "name": "NDR / Nordmagazin",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9iNDY4NGEzNS1lNThkLTRkNDAtOGVjMi03ZDdkNzIzMGQ4NjY"
+    },
+    {
+     "name": "Sportschau / ARD",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvOTMyYTE4ZGItN2IxMC00NzY5LWIwMmQtNzU4NzFmNGUzZDQ5"
+    },
+    {
+     "name": "MAGENTA SPORT",
+     "url": "https://www.youtube.com/watch?v=AD1bolNSCus"
+    },
+    {
+     "name": "Sky Sport",
+     "url": "https://www.youtube.com/watch?v=FL4R5FhOrZA"
+    }
+   ],
+   "karten": [
+    [
+     "A",
+     "Wardak",
+     "61."
+    ],
+    [
+     "A",
+     "Paldino",
+     "79."
+    ]
+   ],
+   "kogge": {
+    "nr": 8,
+    "url": "https://www.fch.de/files/kogge/2026-2027-08.pdf"
+   },
+   "nachbericht": {
+    "titel": "FCH FÄHRT SOUVERÄNEN SIEG GEGEN HAVELSE EIN",
+    "url": "https://www.fch.de/news/fch-faehrt-souveraenen-sieg-gegen-havelse-ein.html"
+   },
+   "opp": "TSV Havelse",
+   "pkNach": "24atq9mIAok",
+   "pkVor": "oax_5FxG74c",
+   "schiri": "Simon Schreiner",
+   "shop": "https://tickets.fc-hansa.de/shops/103/events/2399",
+   "torfolge": "1:0 Kopzc (23.), 2:0 Voglsammer (56.)",
+   "vorbericht": {
+    "titel": "FCH WILL GEGEN HAVELSE DEN ZWEITEN HEIMSIEG IN FOLGE!",
+    "url": "https://www.fch.de/news/fch-will-gegen-havelse-den-zweiten-heimsieg-in-folge.html"
+   },
+   "xi": "Klewin – Karada, Carstens, Pfanne, Kölle – Dietze (80. Schuster), Fatkić, Dirkner (78. Michaelis) – Kopacz (90. Brzozowski), Voglsammer (82. Kiedl), Dajaku (82. Krauß)",
+   "zus": "23.538"
+  },
+  "2026-12-05": {
+   "aw": true,
+   "highlights": [
+    {
+     "name": "NDR / Nordmagazin",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9iNjM0MzY2Mi0zNjQ1LTQzYjQtYjBhMi1lMzg2MmY1NGNjMmQ"
+    },
+    {
+     "name": "MAGENTA SPORT",
+     "url": "https://www.youtube.com/watch?v=2OkNYLJU2FA"
+    },
+    {
+     "name": "Sky Sport",
+     "url": "https://www.youtube.com/watch?v=Ib253VQj_pA"
+    }
+   ],
+   "nachbericht": {
+    "titel": "ZWEITER FCH-SIEG IN SERIE – 2:1-ERFOLG BEI FORTUNA KÖLN",
+    "url": "https://www.fch.de/news/zweiter-fch-sieg-in-serie-21-erfolg-bei-fortuna-koeln.html"
+   },
+   "opp": "Fortuna Köln",
+   "pkNach": "RJ7QaB1A1-c",
+   "pkVor": "N6DvOrwmR2I",
+   "schiri": "Yannick Sager",
+   "torfolge": "0:1 (14.) Dirkner, 0:2 (23.) Pfanne, 1:2 (50.) Najar",
+   "vorbericht": {
+    "titel": "LETZTE AUSWÄRTSTOUR DES JAHRES – FCH WILL IN KÖLN PUNKTEN!",
+    "url": "https://www.fch.de/news/letzte-auswaertstour-des-jahres-fch-will-in-koeln-punkten.html"
+   },
+   "xi": "Klewin – Karada (46. Bohnert), Pfanne, Carstens, Kölle – Dirkner (80. Gürleyen), Fatkic – Kopacz (64. Michaelis), Dietze (64. Schuster), Dajaku (73. Krauß) – Voglsammer",
+   "zus": "5.310"
+  },
+  "2026-12-13": {
+   "opp": "SC Verl",
+   "shop": "https://tickets.fc-hansa.de/shops/103/events/2400",
+   "vvk": {
+    "free": "2026-11-13",
+    "mem": "2026-11-11",
+    "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"
+   }
+  },
+  "2026-12-19": {
+   "opp": "SC Preußen Münster",
+   "shop": "https://tickets.fc-hansa.de/shops/103/events/2401",
+   "vvk": {
+    "free": "2026-11-13",
+    "mem": "2026-11-11",
+    "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"
+   }
+  }
+ },
+ "stand": "2026-12-05T23:24Z"
+}
