@@ -30,7 +30,10 @@ FEHLER = []
 
 def get(url, timeout=25):
     url = urllib.parse.quote(url, safe=":/?=&%#+@,;")
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9"})
+    hd = {"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9"}
+    if "youtube.com" in url:
+        hd["Cookie"] = "SOCS=CAI; CONSENT=YES+cb"
+    req = urllib.request.Request(url, headers=hd)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
@@ -171,16 +174,21 @@ for g in OFFEN:
     try:
         for n in NEWS:
             nd = day(n["datum"])
-            kurz = n["titel"] + " " + n["teaser"]
             if "nachbericht" not in s and d <= nd <= d + dt.timedelta(days=2) and not kategorie(n["titel"]):
                 body = artikel(n["url"])
-                if mentions(body, g["opp"]) and (ist_spielbericht(body) or (mentions(kurz, g["opp"]) and nach_spiel_titel(n["titel"]))):
+                if mentions(body, g["opp"]) and ist_spielbericht(body):
                     s["nachbericht"] = {"titel": n["titel"], "url": n["url"]}
                     s.update(infoblock(body))
+        for n in sorted(NEWS, key=lambda n: n["datum"]):
+            nd = day(n["datum"])
+            if "nachbericht" not in s and d <= nd <= d + dt.timedelta(days=1) and not kategorie(n["titel"]):
+                if mentions(n["titel"], g["opp"]) and nach_spiel_titel(n["titel"]) and not re.search(r"auf nach|will|zu gast|empfaengt", norm(n["titel"])):
+                    s["nachbericht"] = {"titel": n["titel"], "url": n["url"]}
+                    s.update(infoblock(artikel(n["url"])))
         for n in NEWS:
             nd = day(n["datum"])
             kurz = n["titel"] + " " + n["teaser"]
-            if "vorbericht" not in s and d - dt.timedelta(days=4) <= nd <= d and not kategorie(n["titel"]) and not nach_spiel_titel(n["titel"]):
+            if "vorbericht" not in s and d - dt.timedelta(days=4) <= nd <= d and not kategorie(n["titel"]) and not nach_spiel_titel(n["titel"]) and not re.search(r"einladung|fanclub|gewinnspiel|verlosung", norm(n["titel"])):
                 if mentions(kurz, g["opp"]) and n["url"] != (s.get("nachbericht") or {}).get("url") and not ist_spielbericht(artikel(n["url"])):
                     s["vorbericht"] = {"titel": n["titel"], "url": n["url"]}
     except Exception as e:
@@ -204,8 +212,15 @@ DATUM = {}
 def video_datum(vid):
     if vid not in DATUM:
         h = get("https://www.youtube.com/watch?v=" + vid)
-        m = re.search(r'"(?:uploadDate|publishDate)":"(\d{4}-\d{2}-\d{2})', h) or re.search(r'itemprop="(?:uploadDate|datePublished)" content="(\d{4}-\d{2}-\d{2})', h)
-        DATUM[vid] = m.group(1) if m else ""
+        m = (re.search(r'"(?:uploadDate|publishDate)":\{?"?(?:simpleText":")?(\d{4}-\d{2}-\d{2})', h)
+             or re.search(r'(?:uploadDate|datePublished)" content="(\d{4}-\d{2}-\d{2})', h))
+        if m:
+            DATUM[vid] = m.group(1)
+        else:
+            m = re.search(r'"dateText":\{"simpleText":"[^"]*?(\d{2})\.(\d{2})\.(\d{4})', h)
+            DATUM[vid] = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else ""
+            if not m:
+                FEHLER.append(f"Videodatum fehlt: {vid}")
     return DATUM[vid]
 
 
