@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Auf Tasch: sammelt alles rund um die Heimspiele und schreibt medien.json + news.json.
+"""Auf Tasch: sammelt alles rund um die Heim- und Auswärtsspiele und schreibt medien.json + news.json.
+
+Auswärtsspiele kommen aus OpenLigaDB (Hansa = Team 102 als Gast). Für sie gibt es
+Vorbericht, Spielbericht, PK vor/nach dem Spiel, Highlights und FotMob-Daten –
+Kogge, Vorverkauf und Ticketshop bleiben Heimspielen vorbehalten.
 
 Quellen (alle ohne Zugangsschlüssel):
   - fch.de News: Hansa-News, Vorbericht, Nachbericht (Aufstellung, Zuschauer, Schiri, Torfolge), Vorverkauf
@@ -82,6 +86,12 @@ def step(name, fn):
 spielplan_path, medien_path, news_path = sys.argv[1], sys.argv[2], sys.argv[3]
 plan = json.load(open(spielplan_path, encoding="utf-8"))
 HEIM = sorted([g for g in plan.get("spiele", []) if g.get("start")], key=lambda g: g["start"])
+AUSW = []  # wird in auswaerts() aus OpenLigaDB gefüllt
+
+
+def alle():
+    """Heim- und Auswärtsspiele zusammen, nach Datum."""
+    return sorted(HEIM + AUSW, key=lambda g: g["start"])
 try:
     MED = json.load(open(medien_path, encoding="utf-8"))
 except Exception:
@@ -94,6 +104,8 @@ HEUTE = dt.date.fromisoformat(os.environ["AUFTASCH_HEUTE"]) if os.environ.get("A
 def slot(g):
     s = MED["spiele"].setdefault(g["start"], {})
     s["opp"] = g["opp"]
+    if g.get("aw"):
+        s["aw"] = True
     return s
 
 
@@ -105,6 +117,16 @@ def window(g, before, after):
 def relevant(g, before=10, after=6):
     a, b = window(g, before, after)
     return a <= HEUTE <= b
+
+
+# ---------------------------------------------------------------- Auswärtsspiele (OpenLigaDB)
+def auswaerts():
+    data = json.loads(get("https://api.openligadb.de/getmatchdata/bl3/2026"))
+    for m in data:
+        t1, t2 = m.get("team1") or {}, m.get("team2") or {}
+        if t2.get("teamId") != 102 or not m.get("matchDateTime"):
+            continue
+        AUSW.append({"start": m["matchDateTime"][:10], "opp": t1.get("teamName") or "", "aw": True})
 
 
 # ---------------------------------------------------------------- fch.de News
@@ -207,7 +229,7 @@ def braucht_bericht(g):
 
 
 def berichte():
-    for g in HEIM:
+    for g in alle():
         if not (relevant(g, 5, 3) or braucht_bericht(g)):
             continue
         s = slot(g)
@@ -291,14 +313,19 @@ def yt_feed(cid):
 
 def youtube():
     hansa = yt_feed(YT_CHANNELS["hansatv"])
-    for g in HEIM:
+    for g in alle():
         if not relevant(g):
             continue
         s = slot(g)
         d = day(g["start"])
         for v in hansa:
             t = norm(v["titel"])
-            if "pk" not in t or not mentions(v["titel"], g["opp"]) or "rostock vs" not in t.replace("f.c. hansa ", "hansa "):
+            if "pk" not in t or not mentions(v["titel"], g["opp"]):
+                continue
+            # Heim: „Rostock vs. Gegner“; auswärts reicht, dass Hansa/Rostock im Titel steht
+            if not g.get("aw") and "rostock vs" not in t.replace("f.c. hansa ", "hansa "):
+                continue
+            if g.get("aw") and "rostock" not in t and "hansa" not in t:
                 continue
             vd = day(v["datum"])
             if "pk vor" in t and d - dt.timedelta(days=6) <= vd <= d:
@@ -311,7 +338,7 @@ def youtube():
         except Exception as e:
             FEHLER.append(f"YouTube {name}: {e}"[:200])
             continue
-        for g in HEIM:
+        for g in alle():
             s = slot(g) if relevant(g, 0, 5) else None
             if s is None:
                 continue
@@ -326,7 +353,7 @@ def youtube():
 
 # ---------------------------------------------------------------- ARD-Mediathek
 def ard():
-    for g in HEIM:
+    for g in alle():
         if not relevant(g, 0, 5):
             continue
         s = slot(g)
@@ -386,14 +413,14 @@ def fotmob_min(e):
     return f"{t}.+{o}" if o else f"{t}."
 
 
-def fotmob_aufstellung(md):
-    team = (md.get("content", {}).get("lineup") or {}).get("homeTeam") or {}
+def fotmob_aufstellung(md, aw=False):
+    team = (md.get("content", {}).get("lineup") or {}).get("awayTeam" if aw else "homeTeam") or {}
     st = team.get("starters") or []
     if not st:
         return ""
     raus = {}
     for e in (md["content"].get("matchFacts", {}).get("events", {}) or {}).get("events", []):
-        if e.get("type") == "Substitution" and e.get("isHome") and len(e.get("swap") or []) == 2:
+        if e.get("type") == "Substitution" and bool(e.get("isHome")) != aw and len(e.get("swap") or []) == 2:
             rein, aus = e["swap"][0].get("name", ""), e["swap"][1].get("name", "")
             raus[aus] = f"{e.get('time')}. {rein.split()[-1] if rein else ''}".strip()
     reihen = {}
@@ -417,12 +444,13 @@ def fotmob():
     for lid in FOTMOB_LIGEN:
         L = json.loads(get(f"https://www.fotmob.com/api/data/leagues?id={lid}"))
         for m in (L.get("fixtures", {}) or {}).get("allMatches", []) or []:
-            if "rostock" in norm(m.get("home", {}).get("name", "")):
+            heim = "rostock" in norm(m.get("home", {}).get("name", ""))
+            if heim or "rostock" in norm(m.get("away", {}).get("name", "")):
                 utc = (m.get("status") or {}).get("utcTime") or ""
                 if utc:
                     d = dt.datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(dt.timezone(dt.timedelta(hours=1))).date().isoformat()
                     spiele[d] = m
-    for g in HEIM:
+    for g in alle():
         m = spiele.get(g["start"])
         if not m or not (m.get("status") or {}).get("finished"):
             continue
@@ -436,7 +464,9 @@ def fotmob():
             if e.get("type") == "Card":
                 art = {"Yellow": None, "YellowRed": "gr", "Red": "r"}.get(e.get("card"), None)
                 name = e.get("lastName") or e.get("nameStr") or ((e.get("player") or {}).get("name") or "").split()[-1]
-                k = ["H" if e.get("isHome") else "A", name, fotmob_min(e)]
+                # In der App heißt "H" immer Hansa, "A" der Gegner – auswärts also umdrehen
+                hansa = bool(e.get("isHome")) != bool(g.get("aw"))
+                k = ["H" if hansa else "A", name, fotmob_min(e)]
                 if art:
                     k.append(art)
                 karten.append(k)
@@ -448,13 +478,14 @@ def fotmob():
         att = ib.get("Attendance")
         if att and not s.get("zus"):
             s["zus"] = f"{int(att):,}".replace(",", ".")
-        xi = fotmob_aufstellung(md)
+        xi = fotmob_aufstellung(md, bool(g.get("aw")))
         if xi and not s.get("xi"):
             s["xi"] = xi
         s["fotmob"] = m["id"]
 
 
 # ---------------------------------------------------------------- Ablauf
+step("Auswärtsspiele", auswaerts)
 step("fch.de News", fch_news)
 step("Berichte", berichte)
 step("Vorverkauf", vorverkauf)
