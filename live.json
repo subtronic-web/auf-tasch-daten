@@ -1,0 +1,97 @@
+{
+ "stand": "2026-12-06T00:30:00+01:00",
+ "hinweis": "Wird jeden Morgen geprüft. tv.art: free = kostenlos, pay = Abo. geplant = steht im Programm, noch nicht vom Sender bestätigt. tvOffen = Free-TV noch unklar.",
+ "spiele": [
+  {
+   "datum": "2026-12-05",
+   "zeit": "14:00",
+   "heim": "Fortuna Köln",
+   "gast": "Hansa",
+   "auswaerts": true,
+   "wettbewerb": "3. Liga · 16. Spieltag",
+   "tv": [
+    {
+     "name": "MagentaSport",
+     "art": "pay",
+     "url": "https://www.magentasport.de/fussball/3-liga"
+    }
+   ],
+   "stream": [],
+   "audio": [
+    {
+     "name": "NDR 1 Radio MV",
+     "kurz": "NDR Audio",
+     "url": "https://www.sportschau.de/regional/ndr/fortuna-koeln-gegen-hansa-rostock,audiostream-fortuna-koeln-gegen-hansa-rostock-100.html"
+    },
+    {
+     "name": "Hansa-Fanradio",
+     "kurz": "Fanradio",
+     "url": "https://www.radio.de/s/hansa-fanradio"
+    }
+   ]
+  },
+  {
+   "datum": "2026-12-13",
+   "zeit": "19:30",
+   "heim": "Hansa",
+   "gast": "SC Verl",
+   "auswaerts": false,
+   "wettbewerb": "3. Liga · 17. Spieltag",
+   "tv": [
+    {
+     "name": "MagentaSport",
+     "art": "pay",
+     "url": "https://www.magentasport.de/fussball/3-liga"
+    }
+   ],
+   "stream": [],
+   "audio": [
+    {
+     "name": "NDR 1 Radio MV",
+     "kurz": "NDR Audio",
+     "url": "https://www.sportschau.de/fussball/bundesliga3/alle-audiostreams-der-3-liga,audiostreams-dritte-liga-uebersicht-100.html"
+    },
+    {
+     "name": "Hansa-Fanradio",
+     "kurz": "Fanradio",
+     "url": "https://www.radio.de/s/hansa-fanradio"
+    }
+   ]
+  },
+  {
+   "datum": "2026-12-19",
+   "zeit": "14:00",
+   "heim": "Hansa",
+   "gast": "SC Preußen Münster",
+   "auswaerts": false,
+   "wettbewerb": "3. Liga · 18. Spieltag",
+   "tv": [
+    {
+     "name": "NDR",
+     "art": "free",
+     "geplant": true,
+     "url": "https://www.ardmediathek.de/"
+    },
+    {
+     "name": "WDR",
+     "art": "free",
+     "geplant": true,
+     "url": "https://www.ardmediathek.de/"
+    },
+    {
+     "name": "MagentaSport",
+     "art": "pay",
+     "url": "https://www.magentasport.de/fussball/3-liga"
+    }
+   ],
+   "stream": [],
+   "audio": [
+    {
+     "name": "Hansa-Fanradio",
+     "kurz": "Fanradio",
+     "url": "https://www.radio.de/s/hansa-fanradio"
+    }
+   ]
+  }
+ ]
+}
