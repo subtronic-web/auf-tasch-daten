@@ -1,0 +1,30 @@
+name: Saison nachholen (nur nachtrag.json)
+on:
+  push:
+    paths:
+      - scripts/nachholen.py
+      - .github/workflows/nachholen.yml
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daten-schreiben
+  cancel-in-progress: false
+jobs:
+  nachholen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fehlende Berichte, Zuschauer und PKs der Saison suchen
+        run: python3 scripts/nachholen.py spielplan.json medien.json nachtrag.json
+      - name: nachtrag.json speichern
+        run: |
+          if [ -n "$(git status --porcelain nachtrag.json)" ]; then
+            git config user.name "medien-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add nachtrag.json
+            git commit -m "Nachtrag Saison: gefundene Berichte, Zuschauer und PKs (zur Freigabe)"
+            git pull --rebase origin main
+            git push
+          fi
