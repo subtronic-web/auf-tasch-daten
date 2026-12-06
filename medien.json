@@ -1,5 +1,7 @@
 {
  "fehler": [
+  "fch.de News: URLError: <urlopen error [Errno 101] Network is unreachable>",
+  "Kogge: URLError: <urlopen error [Errno 101] Network is unreachable>",
   "FotMob: HTTPError: HTTP Error 401: Unauthorized"
  ],
  "spiele": {
@@ -572,5 +574,5 @@
    }
   }
  },
- "stand": "2026-12-06T00:06Z"
+ "stand": "2026-12-06T12:20Z"
 }
