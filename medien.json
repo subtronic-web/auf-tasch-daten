@@ -1,5 +1,6 @@
 {
  "fehler": [
+  "fch.de News: URLError: <urlopen error [Errno 101] Network is unreachable>",
   "FotMob: HTTPError: HTTP Error 401: Unauthorized"
  ],
  "spiele": {
@@ -572,5 +573,5 @@
    }
   }
  },
- "stand": "2026-12-06T13:29Z"
+ "stand": "2026-12-07T20:08Z"
 }
