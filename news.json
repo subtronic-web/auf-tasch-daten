@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-05",
+  "aktualisiert": "2026-12-07",
   "news": [
+    {
+      "titel": "Aufstiegsreform: Ein offener Brief an die Präsidenten der Regional- und Landesverbände des DFB",
+      "datum": "2026-12-07",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/aufstiegsreform-offener-brief.html"
+    },
     {
       "titel": "Zweiter FCH-Sieg in Serie – 2:1-Erfolg bei Fortuna Köln",
       "datum": "2026-12-05",
@@ -72,12 +78,6 @@
       "datum": "2026-11-25",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/kompass-modell-im-faktencheck.html"
-    },
-    {
-      "titel": "Gemeinsam gewachsen. Gemeinsam in die Zukunft: F.C. Hansa und w.Holz setzen Zusammenarbeit fort",
-      "datum": "2026-11-25",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/f-c-hansa-und-w-holz-setzen-zusammenarbeit-fort.html"
     }
   ]
 }
