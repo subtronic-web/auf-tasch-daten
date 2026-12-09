@@ -49,6 +49,9 @@ class FirestoreQuelle:
     def delete(self, col, doc):
         self.db.collection(col).document(doc).delete()
 
+    def where_eq(self, col, feld, wert):
+        return {d.id: d.to_dict() for d in self.db.collection(col).where(feld, "==", wert).stream()}
+
 
 class DateiQuelle:
     """Für Tests: alles liegt in einer JSON-Datei {sammlung: {doc: daten}}."""
@@ -70,6 +73,9 @@ class DateiQuelle:
     def delete(self, col, doc):
         self.d.get(col, {}).pop(doc, None)
         self._save()
+
+    def where_eq(self, col, feld, wert):
+        return {k: v for k, v in self.d.get(col, {}).items() if (v or {}).get(feld) == wert}
 
     def _save(self):
         json.dump(self.d, open(self.pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -160,6 +166,58 @@ def nachtruhe(nset, jetzt):
     return bool(an) and (jetzt.hour >= 23 or jetzt.hour < 7)
 
 
+# ---------------------------------------------------------------- Statistik
+# Nur Zahlen, keine Namen oder Inhalte: wie viele Mitteilungen raus sind, angekommen, nicht angekommen, nach Art.
+ARTEN = {"karte": "Karte frei", "gesuch": "Karte gesucht", "anstoss": "Anstoß", "abpfiff": "Abpfiff", "erinn": "Erinnerung",
+         "anreise": "Anreise", "auto": "Mitfahrt", "zug": "Zug", "chat": "Chat", "meine": "Meine Karte", "bericht": "Spielbericht",
+         "pk": "Pressekonferenz", "hl": "Highlights", "news": "News", "kogge": "Kogge", "vvk": "Vorverkauf"}
+ALARM_AB = 5   # ab so vielen gleichen Fehlern am Tag bekommt der Admin eine Push-Mitteilung
+FEHLERNAMEN = {"save": "Speichern ging nicht", "perm": "Speichern abgelehnt", "version": "Alte App-Version beim Speichern",
+               "js": "Programmfehler in der App", "net": "Daten nicht geladen", "slow": "Langsamer Start"}
+
+
+def zaehlen(z, rows, ergebnis):
+    z["sent"] += 1
+    if ergebnis == "ok":
+        z["ok"] += 1
+        for r in rows:
+            art = ARTEN.get(r.get("cat") or "", "Sonstiges")
+            z["byType"][art] = z["byType"].get(art, 0) + (r.get("n") or 1)
+    else:
+        z["fail"] += 1
+
+
+def statistik_schreiben(q, datum, z):
+    if not z["sent"]:
+        return
+    alt = q.get("pushStats", datum) or {}
+    typen = dict(alt.get("byType") or {})
+    for k, v in z["byType"].items():
+        typen[k] = typen.get(k, 0) + v
+    q.set("pushStats", datum, {"date": datum, "sent": (alt.get("sent") or 0) + z["sent"], "ok": (alt.get("ok") or 0) + z["ok"],
+                               "fail": (alt.get("fail") or 0) + z["fail"], "byType": typen, "alarm": alt.get("alarm") or []})
+
+
+def fehler_alarm(q, subs, users, priv, datum, sender=sende):
+    """Häuft sich ein Fehler heute, bekommt der Admin einmal am Tag je Fehlerart eine Mitteilung."""
+    summe = {}
+    for e in q.where_eq("statsErrors", "date", datum).values():
+        summe[e.get("code")] = summe.get(e.get("code"), 0) + int(e.get("count") or 0)
+    st = q.get("pushStats", datum) or {"date": datum, "sent": 0, "ok": 0, "fail": 0, "byType": {}}
+    schon = set(st.get("alarm") or [])
+    neu = [c for c, n in summe.items() if n >= ALARM_AB and c in FEHLERNAMEN and c != "slow" and c not in schon]
+    if not neu:
+        return []
+    admins = {sid: s for sid, s in subs.items() if (users.get(s.get("uid", "")) or {}).get("role") == "admin"}
+    text = " · ".join(f"„{FEHLERNAMEN[c]}“ {summe[c]}×" for c in neu)
+    for sid, s in admins.items():
+        sender(s["sub"], {"title": "Auf Tasch: Fehler gehäuft", "body": text + " heute – Details in der Statistik",
+                          "tag": "fehleralarm", "keys": [], "chat": None, "act": "nav", "a": "statistik", "b": None}, priv)
+    q.set("pushStats", datum, {**st, "alarm": sorted(schon | set(neu))})
+    log("Fehleralarm an Admin:", text)
+    return neu
+
+
 # ---------------------------------------------------------------- Hauptlauf
 def lauf(q, sender=sende, jetzt=None):
     jetzt = jetzt or datetime.now(BERLIN)
@@ -180,6 +238,7 @@ def lauf(q, sender=sende, jetzt=None):
     }
     from playwright.sync_api import sync_playwright
     bericht = {}
+    zahl = {"sent": 0, "ok": 0, "fail": 0, "byType": {}}
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME) if os.path.exists(CHROME) else p.chromium.launch()
         pg = b.new_page()
@@ -228,8 +287,10 @@ def lauf(q, sender=sende, jetzt=None):
                 bericht[sid] = "nacht"
                 continue
             ergebnis = "ok"
-            for m in mitteilungen(rows, res["badge"], bool((s.get("nset") or {}).get("leise"))):
+            ms = mitteilungen(rows, res["badge"], bool((s.get("nset") or {}).get("leise")))
+            for i, m in enumerate(ms):
                 ergebnis = sender(s["sub"], m, priv)
+                zaehlen(zahl, rows if len(ms) == 1 else [rows[i]], ergebnis)
                 if ergebnis != "ok":
                     break
             if ergebnis == "weg":
@@ -251,6 +312,12 @@ def lauf(q, sender=sende, jetzt=None):
         if fehler:
             log("JS-Fehler in der App:", fehler[:3])
         b.close()
+    datum = jetzt.strftime("%Y-%m-%d")
+    try:
+        statistik_schreiben(q, datum, zahl)
+        fehler_alarm(q, subs, users, priv, datum, sender)
+    except Exception as e:  # Statistik darf den Versand nie stören
+        log("Statistik/Alarm übersprungen:", str(e)[:200])
     return bericht
 
 
