@@ -2,6 +2,12 @@
   "aktualisiert": "2026-12-09",
   "news": [
     {
+      "titel": "Landespokal Viertelfinale – FCH reist nach Schönberg",
+      "datum": "2026-12-09",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/landespokal-viertelfinale-fch-reist-nach-schoenberg.html"
+    },
+    {
       "titel": "David Kopacz zu Gast: neue Folge vom Hansa-Podcast",
       "datum": "2026-12-09",
       "kategorie": "Verein",
@@ -60,12 +66,6 @@
       "datum": "2026-11-29",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/ar-25-vereine-und-fans-erhoehen-duruck.html"
-    },
-    {
-      "titel": "FCH fährt souveränen Sieg gegen Havelse ein",
-      "datum": "2026-11-27",
-      "kategorie": "Spiel",
-      "url": "https://www.fch.de/news/fch-faehrt-souveraenen-sieg-gegen-havelse-ein.html"
     }
   ]
 }
