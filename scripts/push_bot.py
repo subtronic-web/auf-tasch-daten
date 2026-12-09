@@ -96,8 +96,34 @@ def vapid(q):
 
 
 # ---------------------------------------------------------------- Senden
+# AUF-19: Nur an die Server der bekannten Push-Dienste senden (Android/Chrome, iPhone/Safari,
+# Firefox, Edge). Gleiche Liste wie in firestore.rules der App – doppelt hält besser.
+PUSH_HOSTS = {"fcm.googleapis.com", "web.push.apple.com", "updates.push.services.mozilla.com"}
+PUSH_HOST_ENDUNGEN = (".notify.windows.com",)
+
+
+def erlaubter_endpunkt(url):
+    from urllib.parse import urlsplit
+    if not isinstance(url, str) or len(url) > 4096 or any(c.isspace() for c in url):
+        return False
+    try:
+        teile = urlsplit(url)
+        port = teile.port
+    except ValueError:
+        return False
+    host = (teile.hostname or "").lower()
+    if teile.scheme != "https" or teile.username or teile.password or port not in (None, 443):
+        return False
+    if not teile.path or teile.path == "/":
+        return False
+    return host in PUSH_HOSTS or any(host.endswith(e) and len(host) > len(e) for e in PUSH_HOST_ENDUNGEN)
+
+
 def sende(sub, payload, priv):
     from pywebpush import webpush, WebPushException
+    if not erlaubter_endpunkt((sub or {}).get("endpoint")):
+        log("  Push-Adresse nicht erlaubt – übersprungen.")
+        return "ungueltig"
     try:
         webpush(subscription_info=sub, data=json.dumps(payload, ensure_ascii=False),
                 vapid_private_key=priv, vapid_claims={"sub": CONTACT}, ttl=6 * 3600,
