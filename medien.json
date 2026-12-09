@@ -1,7 +1,5 @@
 {
  "fehler": [
-  "YouTube MAGENTA SPORT: HTTP Error 503: Service Unavailable",
-  "YouTube Sky Sport: HTTP Error 503: Service Unavailable",
   "FotMob: HTTPError: HTTP Error 401: Unauthorized"
  ],
  "spiele": {
@@ -574,5 +572,5 @@
    }
   }
  },
- "stand": "2026-12-09T06:19Z"
+ "stand": "2026-12-09T08:26Z"
 }
