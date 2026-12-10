@@ -556,6 +556,10 @@
   "2026-12-13": {
    "opp": "SC Verl",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2400",
+   "vorbericht": {
+    "titel": "HANSA HISTORISCH: BESINNLICHKEIT BIS ZUR EKSTASE",
+    "url": "https://www.fch.de/news/hansa-historisch-besinnlichkeit-bis-zur-ekstase.html"
+   },
    "vvk": {
     "free": "2026-11-13",
     "mem": "2026-11-11",
@@ -572,5 +576,5 @@
    }
   }
  },
- "stand": "2026-12-10T10:30Z"
+ "stand": "2026-12-10T12:05Z"
 }
