@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-10",
+  "aktualisiert": "2026-12-11",
   "news": [
+    {
+      "titel": "Vogelpark Marlow wird neuer BRONZE Partner des FCH",
+      "datum": "2026-12-11",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/vogelpark-marlow-wird-bronze-partner-beim-fch.html"
+    },
     {
       "titel": "Alle Infos zum Heimspiel gegen Verl",
       "datum": "2026-12-10",
@@ -60,12 +66,6 @@
       "datum": "2026-12-02",
       "kategorie": "Fan-Infos",
       "url": "https://www.fch.de/news/fan-infos-fuers-auswaertsspiel-bei-fortuna-koeln.html"
-    },
-    {
-      "titel": "Jetzt Tickets für \"Hansa tischt auf\" sichern",
-      "datum": "2026-12-01",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/jetzt-tickets-fuer-hansa-tischt-auf-sichern.html"
     }
   ]
 }
