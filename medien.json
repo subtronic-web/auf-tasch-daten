@@ -1,5 +1,6 @@
 {
  "fehler": [
+  "YouTube: HTTPError: HTTP Error 503: Service Unavailable",
   "FotMob: HTTPError: HTTP Error 401: Unauthorized"
  ],
  "spiele": {
@@ -577,5 +578,5 @@
    }
   }
  },
- "stand": "2026-12-11T14:27Z"
+ "stand": "2026-12-12T06:36Z"
 }
