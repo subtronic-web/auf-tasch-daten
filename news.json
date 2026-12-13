@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-11",
+  "aktualisiert": "2026-12-14",
   "news": [
+    {
+      "titel": "Später Ausgleich kostet den FCH zwei Punkte",
+      "datum": "2026-12-13",
+      "kategorie": "Spiel",
+      "url": "https://www.fch.de/news/spaeter-ausgleich-kostet-den-fch-zwei-punkte.html"
+    },
     {
       "titel": "Spektakel zu erwarten? FCH empfängt den SC Verl!",
       "datum": "2026-12-11",
@@ -60,12 +66,6 @@
       "datum": "2026-12-05",
       "kategorie": "Spiel",
       "url": "https://www.fch.de/news/zweiter-fch-sieg-in-serie-21-erfolg-bei-fortuna-koeln.html"
-    },
-    {
-      "titel": "Letzte Auswärtstour des Jahres – FCH will in Köln punkten!",
-      "datum": "2026-12-03",
-      "kategorie": "Spiel",
-      "url": "https://www.fch.de/news/letzte-auswaertstour-des-jahres-fch-will-in-koeln-punkten.html"
     }
   ]
 }

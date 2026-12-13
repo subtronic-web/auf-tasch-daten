@@ -554,13 +554,30 @@
    "zus": "5.310"
   },
   "2026-12-13": {
+   "highlights": [
+    {
+     "name": "MAGENTA SPORT",
+     "url": "https://www.youtube.com/watch?v=h6ffEEdI9Ss"
+    },
+    {
+     "name": "Sky Sport",
+     "url": "https://www.youtube.com/watch?v=EB8HZRozUN8"
+    }
+   ],
    "kogge": {
     "nr": 9,
     "url": "https://www.fch.de/files/kogge/2026-2027-09.pdf"
    },
+   "nachbericht": {
+    "titel": "SPÄTER AUSGLEICH KOSTET DEN FCH ZWEI PUNKTE",
+    "url": "https://www.fch.de/news/spaeter-ausgleich-kostet-den-fch-zwei-punkte.html"
+   },
    "opp": "SC Verl",
+   "pkNach": "G0ciGRcCqdw",
    "pkVor": "XWUhMoIcylM",
+   "schiri": "Davina Lutz",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2400",
+   "torfolge": "1:0 (51.) Voglsammer, 1:1 (77.) Heike",
    "vorbericht": {
     "titel": "HANSA HISTORISCH: BESINNLICHKEIT BIS ZUR EKSTASE",
     "url": "https://www.fch.de/news/hansa-historisch-besinnlichkeit-bis-zur-ekstase.html"
@@ -569,7 +586,9 @@
     "free": "2026-11-13",
     "mem": "2026-11-11",
     "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"
-   }
+   },
+   "xi": "Klewin – Karada, Pfanne, Carstens, Kölle – Fatkic, Dietze (68. Lennemann), Dirkner (68. Schuster) – Kopacz (78. Holten), Dajaku (87. Krauß) – Voglsammer",
+   "zus": "20.422"
   },
   "2026-12-19": {
    "opp": "SC Preußen Münster",
@@ -581,5 +600,5 @@
    }
   }
  },
- "stand": "2026-12-13T08:19Z"
+ "stand": "2026-12-13T23:57Z"
 }
