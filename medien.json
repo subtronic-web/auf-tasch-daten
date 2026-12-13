@@ -554,6 +554,10 @@
    "zus": "5.310"
   },
   "2026-12-13": {
+   "kogge": {
+    "nr": 9,
+    "url": "https://www.fch.de/files/kogge/2026-2027-09.pdf"
+   },
    "opp": "SC Verl",
    "pkVor": "XWUhMoIcylM",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2400",
@@ -577,5 +581,5 @@
    }
   }
  },
- "stand": "2026-12-12T08:26Z"
+ "stand": "2026-12-13T08:19Z"
 }
