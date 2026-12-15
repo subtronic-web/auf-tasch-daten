@@ -1,6 +1,6 @@
 {
  "fehler": [
-  "FotMob: HTTPError: HTTP Error 401: Unauthorized"
+  "FotMob: HTTPError: HTTP Error 403: Forbidden"
  ],
  "spiele": {
   "2026-08-09": {
@@ -556,6 +556,10 @@
   "2026-12-13": {
    "highlights": [
     {
+     "name": "NDR / Nordmagazin",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9jNDU0NzQ2ZS01NzNjLTQ5NDMtODFmYS0wZDdiNjcwYjk1OTY"
+    },
+    {
      "name": "MAGENTA SPORT",
      "url": "https://www.youtube.com/watch?v=h6ffEEdI9Ss"
     },
@@ -600,5 +604,5 @@
    }
   }
  },
- "stand": "2026-12-13T23:57Z"
+ "stand": "2026-12-15T09:33Z"
 }
