@@ -1,9 +1,10 @@
 {
- "stand": "2026-12-17T00:27:38+01:00",
+ "stand": "2026-12-17T00:28:35+01:00",
  "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
  "quellen": [
   "OpenLigaDB",
   "sportschau.de/streams",
+  "ARD-Programm",
   "fch.de Fanradio"
  ],
  "fehler": [],
@@ -20,6 +21,11 @@
      "name": "NDR",
      "art": "free",
      "url": "https://www.ndr.de/sport/fussball/dritteliga/hansa-rostock-gegen-preussen-muenster,livestream-hansa-rostock-preussen-muenster-100.html"
+    },
+    {
+     "name": "MDR",
+     "art": "free",
+     "url": "https://www.ardmediathek.de/live/Y3JpZDovL21kci5kZS9MaXZlc3RyZWFtLU1EUi1TYWNoc2Vu"
     },
     {
      "name": "MagentaSport",
