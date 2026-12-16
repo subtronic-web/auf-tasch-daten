@@ -1,63 +1,13 @@
 {
- "stand": "2026-12-06T00:30:00+01:00",
- "hinweis": "Wird jeden Morgen geprüft. tv.art: free = kostenlos, pay = Abo. geplant = steht im Programm, noch nicht vom Sender bestätigt. tvOffen = Free-TV noch unklar.",
+ "stand": "2026-12-16T03:57:31+01:00",
+ "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
+ "quellen": [
+  "OpenLigaDB",
+  "sportschau.de/streams",
+  "fch.de Fanradio"
+ ],
+ "fehler": [],
  "spiele": [
-  {
-   "datum": "2026-12-05",
-   "zeit": "14:00",
-   "heim": "Fortuna Köln",
-   "gast": "Hansa",
-   "auswaerts": true,
-   "wettbewerb": "3. Liga · 16. Spieltag",
-   "tv": [
-    {
-     "name": "MagentaSport",
-     "art": "pay",
-     "url": "https://www.magentasport.de/fussball/3-liga"
-    }
-   ],
-   "stream": [],
-   "audio": [
-    {
-     "name": "NDR 1 Radio MV",
-     "kurz": "NDR Audio",
-     "url": "https://www.sportschau.de/regional/ndr/fortuna-koeln-gegen-hansa-rostock,audiostream-fortuna-koeln-gegen-hansa-rostock-100.html"
-    },
-    {
-     "name": "Hansa-Fanradio",
-     "kurz": "Fanradio",
-     "url": "https://www.radio.de/s/hansa-fanradio"
-    }
-   ]
-  },
-  {
-   "datum": "2026-12-13",
-   "zeit": "19:30",
-   "heim": "Hansa",
-   "gast": "SC Verl",
-   "auswaerts": false,
-   "wettbewerb": "3. Liga · 17. Spieltag",
-   "tv": [
-    {
-     "name": "MagentaSport",
-     "art": "pay",
-     "url": "https://www.magentasport.de/fussball/3-liga"
-    }
-   ],
-   "stream": [],
-   "audio": [
-    {
-     "name": "NDR 1 Radio MV",
-     "kurz": "NDR Audio",
-     "url": "https://www.sportschau.de/fussball/bundesliga3/alle-audiostreams-der-3-liga,audiostreams-dritte-liga-uebersicht-100.html"
-    },
-    {
-     "name": "Hansa-Fanradio",
-     "kurz": "Fanradio",
-     "url": "https://www.radio.de/s/hansa-fanradio"
-    }
-   ]
-  },
   {
    "datum": "2026-12-19",
    "zeit": "14:00",
@@ -69,19 +19,20 @@
     {
      "name": "NDR",
      "art": "free",
-     "geplant": true,
-     "url": "https://www.ardmediathek.de/"
+     "url": "https://www.ndr.de/sport/fussball/dritteliga/hansa-rostock-gegen-preussen-muenster,livestream-hansa-rostock-preussen-muenster-100.html"
     },
     {
      "name": "WDR",
      "art": "free",
      "geplant": true,
-     "url": "https://www.ardmediathek.de/"
+     "url": "https://www.ardmediathek.de/",
+     "allgemein": true
     },
     {
      "name": "MagentaSport",
      "art": "pay",
-     "url": "https://www.magentasport.de/fussball/3-liga"
+     "url": "https://www.magentasport.de/fussball/3-liga",
+     "allgemein": true
     }
    ],
    "stream": [],
@@ -89,14 +40,15 @@
     {
      "name": "NDR 1 Radio MV",
      "kurz": "NDR Audio",
-     "url": "https://www.sportschau.de/fussball/bundesliga3/alle-audiostreams-der-3-liga,audiostreams-dritte-liga-uebersicht-100.html"
+     "url": "https://www.ndr.de/radiomv/sendungen/hansa/hansa-rostock-gegen-preussen-muenster,audiostream-hansa-rostock-gegen-preussen-muenster-100.html"
     },
     {
      "name": "Hansa-Fanradio",
      "kurz": "Fanradio",
-     "url": "https://www.radio.de/s/hansa-fanradio"
+     "url": "https://www.fch.de/news-media/fanradio-podcast.html"
     }
-   ]
+   ],
+   "streamStart": "2026-12-19T13:45+01:00"
   }
  ]
 }
