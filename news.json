@@ -1,6 +1,13 @@
 {
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-16",
   "news": [
+    {
+      "titel": "Ticket-Infos fürs Auswärtsspiel in Ingolstadt",
+      "datum": "2026-12-15",
+      "kategorie": "Tickets",
+      "url": "https://www.fch.de/news/ticket-infos-fuers-auswaertsspiel-in-ingolstadt.html",
+      "kurz": "Zum ersten Auswärtsspiel im neuen Jahr geht's für uns am 16.01.2027 (Sonnabend) zum FC Ingolstadt"
+    },
     {
       "titel": "Später Ausgleich kostet den FCH zwei Punkte",
       "datum": "2026-12-13",
@@ -60,12 +67,6 @@
       "datum": "2026-12-07",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/aufstiegsreform-offener-brief.html"
-    },
-    {
-      "titel": "Zweiter FCH-Sieg in Serie – 2:1-Erfolg bei Fortuna Köln",
-      "datum": "2026-12-05",
-      "kategorie": "Spiel",
-      "url": "https://www.fch.de/news/zweiter-fch-sieg-in-serie-21-erfolg-bei-fortuna-koeln.html"
     }
   ]
 }
