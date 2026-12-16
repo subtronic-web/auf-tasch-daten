@@ -2,6 +2,18 @@
   "aktualisiert": "2026-12-16",
   "news": [
     {
+      "titel": "Winterwunderland in Alt Steinhorst: 22. Tannenbaumschlagen des FCH",
+      "datum": "2026-12-16",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/winterwunderland-in-alte-steinhorst-beim-22-tannenbaumschlagen.html"
+    },
+    {
+      "titel": "David Kopacz zu Gast: neue Folge vom Hansa-Podcast",
+      "datum": "2026-12-16",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/david-kopacz-zu-gast-neue-folge-vom-hansa-podcast.html"
+    },
+    {
       "titel": "Ticket-Infos fürs Auswärtsspiel in Ingolstadt",
       "datum": "2026-12-15",
       "kategorie": "Tickets",
@@ -9,16 +21,16 @@
       "kurz": "Zum ersten Auswärtsspiel im neuen Jahr geht's für uns am 16.01.2027 (Sonnabend) zum FC Ingolstadt"
     },
     {
+      "titel": "66 Jahre Hansa! Langjährigstes Vereinsmitglied zu Gast beim FCH",
+      "datum": "2026-12-15",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/66-jahre-hansa-langjaehrigstes-vereinsmitglied-zu-gast-beim-fch.html"
+    },
+    {
       "titel": "Später Ausgleich kostet den FCH zwei Punkte",
       "datum": "2026-12-13",
       "kategorie": "Spiel",
       "url": "https://www.fch.de/news/spaeter-ausgleich-kostet-den-fch-zwei-punkte.html"
-    },
-    {
-      "titel": "66 Jahre Hansa! Langjährigstes Vereinsmitglied zu Gast beim FCH",
-      "datum": "2026-12-12",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/66-jahre-hansa-langjaehrigstes-vereinsmitglied-zu-gast-beim-fch.html"
     },
     {
       "titel": "Spektakel zu erwarten? FCH empfängt den SC Verl!",
@@ -55,18 +67,6 @@
       "datum": "2026-12-09",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/aufstiegsreform-nofv-und-seine-klubs-senden-gemeinsames-signal.html"
-    },
-    {
-      "titel": "David Kopacz zu Gast: neue Folge vom Hansa-Podcast",
-      "datum": "2026-12-09",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/david-kopacz-zu-gast-neue-folge-vom-hansa-podcast.html"
-    },
-    {
-      "titel": "Aufstiegsreform: Ein offener Brief an die Präsidenten der Regional- und Landesverbände des DFB",
-      "datum": "2026-12-07",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/aufstiegsreform-offener-brief.html"
     }
   ]
 }
