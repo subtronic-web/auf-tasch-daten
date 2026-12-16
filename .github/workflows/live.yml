@@ -1,0 +1,30 @@
+# AUF-20: Live dabei – wo läuft das nächste Spiel? Holt Sender-Infos (sportschau.de/streams, OpenLigaDB)
+# und schreibt live.json. Kostenlos (öffentliches Repo, GitHub Actions), ohne Zugangsschlüssel.
+name: Live dabei aktualisieren
+on:
+  schedule:
+    - cron: "20 5-21/2 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daten-schreiben
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sender-Infos abfragen und live.json bauen
+        run: python3 scripts/build_live.py live.json
+      - name: Änderung speichern
+        run: |
+          if [ -n "$(git status --porcelain live.json)" ]; then
+            git config user.name "live-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add live.json
+            git commit -m "Live dabei aktualisiert"
+            git pull --rebase origin main
+            git push
+          fi
