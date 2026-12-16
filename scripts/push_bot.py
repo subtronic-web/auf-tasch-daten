@@ -52,6 +52,10 @@ class FirestoreQuelle:
     def where_eq(self, col, feld, wert):
         return {d.id: d.to_dict() for d in self.db.collection(col).where(feld, "==", wert).stream()}
 
+    def jetzt_stempel(self):
+        from firebase_admin import firestore
+        return firestore.SERVER_TIMESTAMP
+
 
 class DateiQuelle:
     """Für Tests: alles liegt in einer JSON-Datei {sammlung: {doc: daten}}."""
@@ -76,6 +80,9 @@ class DateiQuelle:
 
     def where_eq(self, col, feld, wert):
         return {k: v for k, v in self.d.get(col, {}).items() if (v or {}).get(feld) == wert}
+
+    def jetzt_stempel(self):
+        return int(time.time() * 1000)
 
     def _save(self):
         json.dump(self.d, open(self.pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -218,6 +225,73 @@ def fehler_alarm(q, subs, users, priv, datum, sender=sende):
     return neu
 
 
+# ---------------------------------------------------------------- Kick-Tipp
+# Öffnet die Tipprunde fürs nächste Heimspiel und wertet beendete Spiele mit dem
+# Endstand aus OpenLigaDB – dieselbe Quelle, die die App bei den vergangenen Spielen zeigt.
+# Der Bot schreibt mit dem Dienstkonto, die Firestore-Regeln gelten für ihn nicht.
+KICK_PLAN_JS = """()=>{const out={next:null,done:[]};const g=GAMES[0];
+ if(g&&g.time&&!g.end)out.next={id:g.id,kickoff:berlinMs(g.start,g.time)};
+ for(const [id,r] of Object.entries(RESULTS)){if(r&&Number.isInteger(r.home)&&Number.isInteger(r.away))out.done.push({id,home:r.home,away:r.away})}
+ return out}"""
+
+
+def _ms(v):
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return int(v)
+    if isinstance(v, datetime):
+        return int(v.timestamp() * 1000)
+    if hasattr(v, "timestamp"):
+        return int(v.timestamp() * 1000)
+    return None
+
+
+def _zeit(ms, q):
+    if isinstance(q, DateiQuelle):
+        return int(ms)
+    return datetime.fromtimestamp(ms / 1000, tz=ZoneInfo("UTC"))
+
+
+def saison(ms):
+    d = datetime.fromtimestamp(ms / 1000, tz=BERLIN)
+    j = d.year if d.month >= 7 else d.year - 1
+    return f"{j}/{str(j + 1)[2:]}"
+
+
+def kick_auto(q, plan, jetzt_ms=None):
+    """plan = {"next": {"id","kickoff"} | None, "done": [{"id","home","away"}]}"""
+    jetzt_ms = jetzt_ms or int(time.time() * 1000)
+    getan = []
+    n = plan.get("next")
+    if n and n.get("kickoff") and n["kickoff"] > jetzt_ms:
+        r = q.get("kickRounds", n["id"])
+        if not r:
+            q.set("kickRounds", n["id"], {"season": saison(n["kickoff"]), "kickoff": _zeit(n["kickoff"], q)})
+            getan.append(f"Tipprunde {n['id']} geöffnet")
+        elif not r.get("result"):
+            alt = _ms(r.get("kickoff"))
+            if alt and alt > jetzt_ms and alt != n["kickoff"]:
+                q.set("kickRounds", n["id"], {"kickoff": _zeit(n["kickoff"], q)}, merge=True)
+                getan.append(f"Anpfiff {n['id']} angepasst")
+    for d in plan.get("done") or []:
+        r = q.get("kickRounds", d["id"])
+        if not r:
+            continue
+        k = _ms(r.get("kickoff"))
+        # Gewertet wird, sobald OpenLigaDB das Spiel als beendet meldet (nur dann steht es in RESULTS).
+        if not k or jetzt_ms < k:
+            continue
+        alt = r.get("result") or {}
+        if alt.get("home") == d["home"] and alt.get("away") == d["away"]:
+            continue
+        q.set("kickRounds", d["id"], {"result": {"home": d["home"], "away": d["away"], "updatedAt": q.jetzt_stempel()}}, merge=True)
+        getan.append(f"Endstand {d['id']} {d['home']}:{d['away']} " + ("korrigiert" if alt else "gewertet"))
+    for t in getan:
+        log("Kick-Tipp:", t)
+    return getan
+
+
 # ---------------------------------------------------------------- Hauptlauf
 def lauf(q, sender=sende, jetzt=None):
     jetzt = jetzt or datetime.now(BERLIN)
@@ -225,7 +299,6 @@ def lauf(q, sender=sende, jetzt=None):
     subs = q.all("push")
     if not subs:
         log("Noch kein Handy für Push angemeldet.")
-        return {}
     users = q.all("users")
     daten = {
         "app": q.get("tasch", "app") or {},
@@ -257,6 +330,10 @@ def lauf(q, sender=sende, jetzt=None):
                 b.close()
                 return {}
             raise
+        try:
+            kick_auto(q, pg.evaluate(KICK_PLAN_JS))
+        except Exception as e:
+            log("Kick-Tipp-Automatik übersprungen:", str(e)[:200])
         for sid, s in subs.items():
             u = users.get(s.get("uid", ""))
             if not u:
