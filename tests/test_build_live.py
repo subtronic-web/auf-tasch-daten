@@ -100,5 +100,75 @@ class LiveBot(unittest.TestCase):
                          [("Hansa", "SC Preußen Münster", False), ("TSG Hoffenheim II", "Hansa", True)])
 
 
+# Zweite Quelle: ARD-Programm (synthetisch, Aufbau wie programm-api.ard.de)
+def sendung(start, ende, titel, sub=""):
+    return {"broadcastedOn": start, "broadcastEnd": ende, "title": titel, "subline": sub}
+
+
+PROGRAMM_1219 = json.dumps({"channels": [
+    {"id": "ndr", "crid": "Tk5EUg", "timeSlots": [[sendung("2026-12-19T14:00:00+01:00", "2026-12-19T16:00:00+01:00",
+                                                         "Sportclub live - 3. Liga: Hansa Rostock - Preußen Münster")]]},
+    {"id": "mdr", "crid": "TURS", "timeSlots": [[sendung("2026-12-19T14:00:00+01:00", "2026-12-19T14:45:00+01:00",
+                                                         "Sport im Osten", "Fußball live: F.C. Hansa Rostock - SC Preußen Münster")]]},
+    {"id": "radiobremen", "crid": "UkI", "timeSlots": [[sendung("2026-12-19T14:00:00+01:00", "2026-12-19T16:00:00+01:00",
+                                                                "Sportclub live - 3. Liga: Hansa Rostock - Preußen Münster")]]},
+    {"id": "wdr", "crid": "V0RS", "timeSlots": [[sendung("2026-12-19T13:55:00+01:00", "2026-12-19T16:00:00+01:00",
+                                                         "Sport im Westen live: Fußball 3. Liga, MSV Duisburg - Alemannia Aachen")]]},
+    {"id": "br", "crid": "QlI", "timeSlots": [[sendung("2026-12-19T23:15:00+01:00", "2026-12-19T23:45:00+01:00",
+                                                       "Blickpunkt Sport", "Hansa Rostock - Preußen Münster (Zusammenfassung)")]]},
+]})
+
+
+class ZweiteQuelle(unittest.TestCase):
+    def lauf(self, tv, programm=PROGRAMM_1219):
+        alt = [{**spiel("2026-12-19", "14:00", "Hansa", "SC Preußen Münster"), "tv": tv, "stream": [], "audio": []}]
+        out = bl.merge(alt, [], bl.sportschau(SEITE), "2026-12-16")
+        out = bl.mit_programm(out, bl.ard_programm(programm))
+        return next(x for x in out if x["datum"] == "2026-12-19" and "Münster" in x["gast"])["tv"]
+
+    def test_mdr_kommt_aus_programm_ndr_direktlink_bleibt(self):
+        tv = self.lauf([])
+        self.assertEqual([t["name"] for t in tv], ["NDR", "MDR", "MagentaSport"])
+        self.assertIn("livestream-hansa-rostock-preussen-muenster", tv[0]["url"], "sportschau-Direktlink hat Vorrang")
+        self.assertEqual(tv[1]["url"], "https://www.ardmediathek.de/live/TURS")
+        self.assertNotIn("geplant", tv[1])
+
+    def test_falsches_geplant_fliegt_raus(self):
+        tv = self.lauf([{"name": "WDR", "art": "free", "geplant": True, "url": "https://www.ardmediathek.de/"}])
+        self.assertNotIn("WDR", [t["name"] for t in tv], "WDR zeigt zur Anstoßzeit Duisburg – Aachen")
+
+    def test_geplant_wird_bestaetigt(self):
+        tv = self.lauf([{"name": "MDR", "art": "free", "geplant": True, "url": "https://www.ardmediathek.de/", "allgemein": True}])
+        mdr = [t for t in tv if t["name"] == "MDR"]
+        self.assertEqual(len(mdr), 1)
+        self.assertNotIn("geplant", mdr[0]); self.assertNotIn("allgemein", mdr[0])
+        self.assertEqual(mdr[0]["url"], "https://www.ardmediathek.de/live/TURS")
+
+    def test_zusammenfassung_am_abend_zaehlt_nicht(self):
+        self.assertNotIn("BR", [t["name"] for t in self.lauf([])])
+
+    def test_radio_bremen_doppelt_zu_ndr_entfaellt(self):
+        self.assertNotIn("Radio Bremen", [t["name"] for t in self.lauf([])])
+
+    def test_ohne_programm_bleibt_geplant(self):
+        tv = self.lauf([{"name": "WDR", "art": "free", "geplant": True, "url": "https://www.ardmediathek.de/"}],
+                       programm=json.dumps({"channels": []}))
+        self.assertIn("WDR", [t["name"] for t in tv], "kein Programm für den Tag -> nichts entscheiden")
+
+    def test_auswaertsspiel_br(self):
+        prog = json.dumps({"channels": [{"id": "br", "crid": "QlI", "timeSlots": [[sendung(
+            "2027-01-16T13:55:00+01:00", "2027-01-16T16:00:00+01:00", "Blickpunkt Sport live", "3. Liga: FC Ingolstadt 04 - Hansa Rostock")]]}]})
+        alt = [{**spiel("2027-01-16", "14:00", "FC Ingolstadt 04", "Hansa"), "tv": [], "stream": [], "audio": []}]
+        x = bl.mit_programm(bl.merge(alt, [], [], "2027-01-10"), bl.ard_programm(prog))[0]
+        self.assertEqual([t["name"] for t in x["tv"]][:1], ["BR"])
+        self.assertNotIn("tvOffen", x)
+
+    def test_anderer_gegner_zaehlt_nicht(self):
+        prog = json.dumps({"channels": [{"id": "ndr", "crid": "Tk5EUg", "timeSlots": [[sendung(
+            "2026-12-19T14:00:00+01:00", "2026-12-19T16:00:00+01:00", "Sportclub live", "Hansa Rostock II - Lübeck")]]}]})
+        self.assertEqual([t["name"] for t in self.lauf([], prog)], ["NDR", "MagentaSport"],
+                         "NDR nur über den sportschau-Direktlink, nicht über die falsche Sendung")
+
+
 if __name__ == "__main__":
     unittest.main()

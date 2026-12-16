@@ -5,13 +5,17 @@ Quellen (alle ohne Zugangsschlüssel, kostenlos):
   - OpenLigaDB 3. Liga: alle Hansa-Spiele (Heim und Auswärts) der nächsten 14 Tage mit Anstoß
   - sportschau.de/streams: Live-Video- und Audiostreams der ARD-Sender (NDR, WDR, BR, MDR, ...)
     mit Direktlink zum Spiel und Sendebeginn
+  - ARD-Programm (programm-api.ard.de, ca. 6 Tage voraus): offizielles Fernsehprogramm aller ARD-Sender.
+    Zweite Quelle für Free-TV: Ein Sender wird nur eingetragen, wenn er das Spiel zur Anstoßzeit wirklich
+    im Programm hat (Link: Livestream des Senders in der ARD-Mediathek). Ein von Hand „geplant“
+    eingetragener Sender, dessen Programm zur Anstoßzeit etwas anderes zeigt, fliegt raus.
   - fest: MagentaSport (Pay-TV, alle 380 Spiele der 3. Liga) und das offizielle Hansa-Fanradio (fch.de)
 
 Von Hand Eingetragenes (z. B. Landespokal mit Hansa.TV-Stream) bleibt erhalten und wird ergänzt.
 Fällt eine Quelle aus, laufen die anderen weiter. Liefert keine Quelle etwas, bleibt live.json
 unverändert – der alte Zeitstempel löst dann in der App den Hinweis „evtl. nicht mehr aktuell“ aus.
 
-Aufruf: python3 scripts/build_live.py live.json [streams.html] [openligadb.json]
+Aufruf: python3 scripts/build_live.py live.json [streams.html] [openligadb.json] [ard-programm.json]
 (die optionalen Dateien ersetzen den Abruf – für Tests)
 """
 import datetime as dt
@@ -19,6 +23,7 @@ import html
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -29,6 +34,9 @@ MAGENTA = {"name": "MagentaSport", "art": "pay", "allgemein": True, "url": "http
 SENDER = (("ndr.de", "NDR"), ("wdr.de", "WDR"), ("br.de", "BR"), ("mdr.de", "MDR"), ("hr-", "HR"), ("swr.de", "SWR"),
           ("rbb", "rbb"), ("sr.de", "SR"), ("radiobremen", "Radio Bremen"), ("sportschau.de", "ARD"))
 AUDIO_NAME = {"NDR": ("NDR 1 Radio MV", "NDR Audio")}
+# ARD-Programm: Kennung -> Anzeigename (wie bei sportschau.de)
+EPG_SENDER = {"daserste": "Das Erste", "ndr": "NDR", "wdr": "WDR", "br": "BR", "mdr": "MDR", "hr": "HR", "swr": "SWR",
+              "rbb": "rbb", "sr": "SR", "radiobremen": "Radio Bremen", "one": "ONE"}
 FEHLER = []
 
 
@@ -109,6 +117,77 @@ def sportschau(raw):
     return list(found.values())
 
 
+# ---------------------------------------------------------------- ARD-Programm: zweite Quelle für Free-TV
+def ard_programm(raw):
+    """Sendungen eines Tages aus programm-api.ard.de -> Liste {sender, start, ende, text, url}."""
+    out = []
+    for ch in json.loads(raw).get("channels") or []:
+        name = EPG_SENDER.get(ch.get("id"))
+        if not name:
+            continue
+        url = "https://www.ardmediathek.de/live/" + ch["crid"] if re.match(r"^[A-Za-z0-9_-]+$", ch.get("crid") or "") else ""
+        for slot in ch.get("timeSlots") or []:
+            for e in slot:
+                try:
+                    a = dt.datetime.fromisoformat(e["broadcastedOn"]).astimezone(BERLIN)
+                    b = dt.datetime.fromisoformat(e["broadcastEnd"]).astimezone(BERLIN)
+                except Exception:
+                    continue
+                text = " ".join(str(e.get(k) or "") for k in ("title", "subline", "coreTitle", "coreSubline"))
+                out.append({"sender": name, "start": a, "ende": b, "text": text, "url": url})
+    return out
+
+
+def anstoss(spiel):
+    if not spiel.get("zeit"):
+        return None
+    return dt.datetime.fromisoformat(spiel["datum"] + "T" + spiel["zeit"]).replace(tzinfo=BERLIN)
+
+
+def zeigt_spiel(e, spiel):
+    """Sendung läuft zum Anstoß und nennt Hansa und den Gegner."""
+    k = anstoss(spiel)
+    if not k or not (e["start"] <= k + dt.timedelta(minutes=15) and e["ende"] > k):
+        return False
+    t = e["text"].lower()
+    gegner = spiel["gast"] if spiel["heim"] == "Hansa" else spiel["heim"]
+    return ("hansa" in t or "rostock" in t) and bool(words(gegner) & words(e["text"]))
+
+
+def mit_programm(spiele, programm):
+    """Free-TV laut ARD-Programm ergänzen; widerlegte „geplant“-Einträge entfernen."""
+    for x in spiele:
+        k = anstoss(x)
+        tag = [e for e in programm if k and e["start"].date().isoformat() == x["datum"]]
+        if not tag:
+            continue  # Programm für den Tag (noch) nicht da – nichts entscheiden
+        senden = {}
+        for e in tag:
+            if zeigt_spiel(e, x):
+                senden.setdefault(e["sender"], e["url"])
+        if "NDR" in senden:
+            senden.pop("Radio Bremen", None)  # übernimmt nur das NDR-Programm – doppelt
+        bekannt = {e["sender"] for e in tag}
+        tv = []
+        for t in x.get("tv", []):
+            n = t.get("name")
+            if t.get("geplant") and n in bekannt and n not in senden:
+                continue  # Sender zeigt zur Anstoßzeit etwas anderes
+            if n in senden and t.get("geplant"):
+                t = {k2: v for k2, v in t.items() if k2 != "geplant"}
+                if t.get("allgemein") and senden[n]:
+                    t["url"] = senden[n]
+                    t.pop("allgemein", None)
+            tv.append(t)
+        for n, url in senden.items():
+            if url and not any(t.get("name") == n for t in tv):
+                tv.insert(sum(1 for t in tv if t.get("art") == "free"), {"name": n, "art": "free", "url": url})
+        x["tv"] = tv
+        if any(t.get("art") == "free" for t in tv):
+            x.pop("tvOffen", None)
+    return spiele
+
+
 def merge(alt, spiele, streams, heute):
     # Vorhandenes (auch von Hand Eingetragenes) behalten, Vergangenes ab gestern verwerfen
     out = [dict(x) for x in alt if x.get("datum", "") >= heute]
@@ -175,15 +254,29 @@ def main():
         streams = [s for s in sportschau(raw) if heute <= s["datum"] <= bis]
     except Exception as e:
         FEHLER.append(f"sportschau: {e}")
-    if len(FEHLER) == 2:
+    programm = []
+    try:
+        if len(sys.argv) > 4:
+            programm = ard_programm(open(sys.argv[4], encoding="utf-8").read())
+        else:
+            tage = sorted({s["datum"] for s in spiele} | {x.get("datum", "") for x in alt.get("spiele", []) if heute <= x.get("datum", "") <= bis})
+            for d in tage:
+                try:
+                    programm += ard_programm(get("https://programm-api.ard.de/program/api/program?day=" + d + "&channelIds=" + ",".join(EPG_SENDER)))
+                except urllib.error.HTTPError as e:
+                    if e.code != 404:  # 404 = Programm für den Tag noch nicht veröffentlicht
+                        raise
+    except Exception as e:
+        FEHLER.append(f"ARD-Programm: {e}")
+    if any(f.startswith("OpenLigaDB") for f in FEHLER) and any(f.startswith("sportschau") for f in FEHLER):
         print("Keine Quelle erreichbar – live.json bleibt unverändert:", FEHLER, file=sys.stderr)
         return 0
     neu = {"stand": now.isoformat(timespec="seconds"),
            "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. "
                       "allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
-           "quellen": ["OpenLigaDB", "sportschau.de/streams", "fch.de Fanradio"],
+           "quellen": ["OpenLigaDB", "sportschau.de/streams", "ARD-Programm", "fch.de Fanradio"],
            "fehler": FEHLER,
-           "spiele": merge(alt.get("spiele", []), spiele, streams, heute)}
+           "spiele": mit_programm(merge(alt.get("spiele", []), spiele, streams, heute), programm)}
     if {k: v for k, v in neu.items() if k != "stand"} == {k: v for k, v in alt.items() if k != "stand"} and alt.get("stand", "")[:10] == heute:
         return 0  # nichts Neues, Stand heute schon gesetzt – kein unnötiger Commit
     with open(out_path, "w", encoding="utf-8") as f:
