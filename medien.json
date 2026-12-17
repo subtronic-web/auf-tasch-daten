@@ -596,7 +596,12 @@
   },
   "2026-12-19": {
    "opp": "SC Preußen Münster",
+   "pkVor": "-64zfRBWuW8",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2401",
+   "vorbericht": {
+    "titel": "ALLE INFOS ZUM HEIMSPIEL GEGEN MÜNSTER",
+    "url": "https://www.fch.de/news/alle-infos-zum-heimspiel-gegen-muenster.html"
+   },
    "vvk": {
     "free": "2026-11-13",
     "mem": "2026-11-11",
@@ -604,5 +609,5 @@
    }
   }
  },
- "stand": "2026-12-16T15:38Z"
+ "stand": "2026-12-17T15:46Z"
 }
