@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-17",
+  "aktualisiert": "2026-12-18",
   "news": [
     {
       "titel": "Aufstiegsreform: Vier Himmelsrichtungen. Ein gemeinsames Ziel.",
@@ -45,6 +45,13 @@
       "url": "https://www.fch.de/news/66-jahre-hansa-langjaehrigstes-vereinsmitglied-zu-gast-beim-fch.html"
     },
     {
+      "titel": "Ab 21. Dezember: Alle Rückrunden-Heimspiele im Vorverkauf",
+      "datum": "2026-12-14",
+      "kategorie": "Tickets",
+      "url": "https://www.fch.de/news/ab-21-dezember-alle-rueckrunden-heimspiele-im-vorverkauf.html",
+      "kurz": "Bisher gingen die Tickets für unsere Heimspiele nach und nach in den Verkauf. Zur Rückrunde ändern wir das: Ihr könnt euch bereits vor Beginn der zweiten Saison"
+    },
+    {
       "titel": "Später Ausgleich kostet den FCH zwei Punkte",
       "datum": "2026-12-13",
       "kategorie": "Spiel",
@@ -73,12 +80,6 @@
       "datum": "2026-12-10",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/101-hansa-danke-an-unsere-ehrenamtler.html"
-    },
-    {
-      "titel": "Landespokal Viertelfinale – FCH reist nach Schönberg",
-      "datum": "2026-12-09",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/landespokal-viertelfinale-fch-reist-nach-schoenberg.html"
     }
   ]
 }
