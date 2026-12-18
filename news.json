@@ -2,6 +2,12 @@
   "aktualisiert": "2026-12-18",
   "news": [
     {
+      "titel": "Aus „Meister müssen aufsteigen“ wird „Meister steigen auf!“",
+      "datum": "2026-12-18",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/aus-meister-muessen-aufsteigen-wird-meister-steigen-auf.html"
+    },
+    {
       "titel": "Ab 21. Dezember: Alle Rückrunden-Heimspiele im Vorverkauf",
       "datum": "2026-12-17",
       "kategorie": "Tickets",
@@ -74,12 +80,6 @@
       "datum": "2026-12-10",
       "kategorie": "Spiel",
       "url": "https://www.fch.de/news/alle-infos-zum-heimspiel-gegen-verl-23561.html"
-    },
-    {
-      "titel": "Danke für euren Einsatz: Hansa lädt Ehrenamtliche ins Ostseestadion ein",
-      "datum": "2026-12-10",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/101-hansa-danke-an-unsere-ehrenamtler.html"
     }
   ]
 }
