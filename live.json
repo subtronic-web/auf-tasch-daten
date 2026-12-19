@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T11:52:19+01:00",
+ "stand": "2026-12-20T00:55:29+01:00",
  "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
  "quellen": [
   "OpenLigaDB",
@@ -8,46 +8,5 @@
   "fch.de Fanradio"
  ],
  "fehler": [],
- "spiele": [
-  {
-   "datum": "2026-12-19",
-   "zeit": "14:00",
-   "heim": "Hansa",
-   "gast": "SC Preußen Münster",
-   "auswaerts": false,
-   "wettbewerb": "3. Liga · 18. Spieltag",
-   "tv": [
-    {
-     "name": "NDR",
-     "art": "free",
-     "url": "https://www.ndr.de/sport/fussball/dritteliga/hansa-rostock-gegen-preussen-muenster,livestream-hansa-rostock-preussen-muenster-100.html"
-    },
-    {
-     "name": "MDR",
-     "art": "free",
-     "url": "https://www.ardmediathek.de/live/Y3JpZDovL21kci5kZS9MaXZlc3RyZWFtLU1EUi1TYWNoc2Vu"
-    },
-    {
-     "name": "MagentaSport",
-     "art": "pay",
-     "url": "https://www.magentasport.de/fussball/3-liga",
-     "allgemein": true
-    }
-   ],
-   "stream": [],
-   "audio": [
-    {
-     "name": "NDR 1 Radio MV",
-     "kurz": "NDR Audio",
-     "url": "https://www.ndr.de/radiomv/sendungen/hansa/hansa-rostock-gegen-preussen-muenster,audiostream-hansa-rostock-gegen-preussen-muenster-100.html"
-    },
-    {
-     "name": "Hansa-Fanradio",
-     "kurz": "Fanradio",
-     "url": "https://www.fch.de/news-media/fanradio-podcast.html"
-    }
-   ],
-   "streamStart": "2026-12-19T13:45+01:00"
-  }
- ]
+ "spiele": []
 }
