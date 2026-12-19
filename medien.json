@@ -597,6 +597,10 @@
   "2026-12-19": {
    "highlights": [
     {
+     "name": "NDR / Nordmagazin",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS85NTZjN2U5NS1hZWRkLTQyNDItYWUwNi01OTk1NDk3YmQxNGU"
+    },
+    {
      "name": "Sport im Osten",
      "url": "https://www.ardmediathek.de/video/Y3JpZDovL21kci5kZS9iZWl0cmFnL2Ntcy9jNTFkMjVlNy0xZDE1LTRjODgtYjM2Yi02ZGNlNmRlMjgyYmM"
     },
@@ -639,5 +643,5 @@
    "zus": "24.358"
   }
  },
- "stand": "2026-12-19T18:21Z"
+ "stand": "2026-12-19T21:32Z"
 }
