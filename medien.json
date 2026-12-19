@@ -595,12 +595,36 @@
    "zus": "20.422"
   },
   "2026-12-19": {
+   "highlights": [
+    {
+     "name": "Sport im Osten",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL21kci5kZS9iZWl0cmFnL2Ntcy9jNTFkMjVlNy0xZDE1LTRjODgtYjM2Yi02ZGNlNmRlMjgyYmM"
+    },
+    {
+     "name": "Sportschau / ARD",
+     "url": "https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYzBjY2Y2MzctZWQwNy00ZTRjLWEwODUtNTU0OTFmNTVmYmM0"
+    },
+    {
+     "name": "MAGENTA SPORT",
+     "url": "https://www.youtube.com/watch?v=X_E7isDQiJ0"
+    },
+    {
+     "name": "Sky Sport",
+     "url": "https://www.youtube.com/watch?v=WXHNy2MXhYU"
+    }
+   ],
    "kogge": {
     "nr": 10,
     "url": "https://www.fch.de/files/kogge/2026-2027-10.pdf"
    },
+   "nachbericht": {
+    "titel": "FCH UNTERLIEGT PREUßEN MÜNSTER ZUM JAHRESABSCHLUSS",
+    "url": "https://www.fch.de/news/fch-unterliegt-preussen-muenster-zum-jahresabschluss.html"
+   },
    "opp": "SC Preußen Münster",
+   "pkNach": "Zl63VTmw054",
    "pkVor": "-64zfRBWuW8",
+   "schiri": "Sebastian Hilberg",
    "shop": "https://tickets.fc-hansa.de/shops/103/events/2401",
    "vorbericht": {
     "titel": "ALLE INFOS ZUM HEIMSPIEL GEGEN MÜNSTER",
@@ -610,8 +634,10 @@
     "free": "2026-11-13",
     "mem": "2026-11-11",
     "url": "https://www.fch.de/news/ticket-infos-fuer-die-heimspiele-gegen-verl-muenster.html"
-   }
+   },
+   "xi": "Klewin – Karade, Pfanne Carstens, Kölle – Dirkner, Schuster, Bock, Kopacz, Dajaku – Voglsammer",
+   "zus": "24.358"
   }
  },
- "stand": "2026-12-18T19:57Z"
+ "stand": "2026-12-19T18:21Z"
 }
