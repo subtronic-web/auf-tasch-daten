@@ -22,7 +22,16 @@ BERLIN = ZoneInfo("Europe/Berlin")
 
 
 def log(*a):
+    """ACHTUNG: Dieses Repository ist öffentlich, die Protokolle der Läufe auch.
+    Hier nie Namen, Titel von Mitteilungen, Kennungen, Push-Adressen oder Fehlertexte mit Daten ausgeben."""
     print(*a, flush=True)
+
+
+def fehlerart(e):
+    """Nur Art und Codezeilen eines Fehlers – der Fehlertext selbst kann persönliche Daten enthalten."""
+    import traceback
+    stellen = [f"{os.path.basename(f.filename)}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__)]
+    return f"{type(e).__name__} ({' > '.join(stellen[-4:]) or 'ohne Zeile'})"
 
 
 # ---------------------------------------------------------------- Datenquelle
@@ -146,7 +155,7 @@ def sende(sub, payload, priv):
         code = getattr(e.response, "status_code", None)
         if code in (404, 410):
             return "weg"
-        log("  Fehler beim Senden:", code, str(e)[:200])
+        log("  Fehler beim Senden:", code or type(e).__name__)
         return "fehler"
 
 
@@ -292,6 +301,27 @@ def kick_auto(q, plan, jetzt_ms=None):
     return getan
 
 
+# ---------------------------------------------------------------- Runde
+# Inhaber, Plätze und Kontakt liegen in config/runde. Fehlt das Dokument, übernimmt der Bot sie einmalig aus der laufenden App.
+RUNDE_JS = """()=>{if(typeof OWNERS==="undefined"||typeof SEATS==="undefined"||!OWNERS.length)return null;
+ const m=document.documentElement.outerHTML.match(/mailto:([^?"'<>\\s&]+@[^?"'<>\\s&]+)/);
+ return {owners:OWNERS.slice(),seats:SEATS.map(x=>x.o?{o:x.o,r:x.r,s:x.s}:{shop:x.shop||"",r:x.r,s:x.s}),mail:m?m[1]:""}}"""
+
+
+def runde_sichern(q, pg):
+    if q.get("config", "runde"):
+        return False
+    r = pg.evaluate(RUNDE_JS)
+    if not r or not r.get("owners") or not r.get("seats"):
+        log("Runde fehlt in der Datenbank und steht auch nicht in der App.")
+        return False
+    r["namen"] = [str(o).strip().lower() for o in r["owners"]]
+    r["ts"] = int(time.time() * 1000)
+    q.set("config", "runde", r)
+    log(f"Runde in der Datenbank gespeichert: {len(r['owners'])} Inhaber, {len(r['seats'])} Plätze, Kontakt {'ja' if r['mail'] else 'nein'}")
+    return True
+
+
 # ---------------------------------------------------------------- Hauptlauf
 def lauf(q, sender=sende, jetzt=None):
     jetzt = jetzt or datetime.now(BERLIN)
@@ -308,6 +338,7 @@ def lauf(q, sender=sende, jetzt=None):
         "travelPlans": q.all("travelPlans"),
         "travelOffers": q.all("travelOffers"),
         "travelCutovers": q.all("travelCutovers"),
+        "runde": q.get("config", "runde") or {},
     }
     from playwright.sync_api import sync_playwright
     bericht = {}
@@ -331,13 +362,17 @@ def lauf(q, sender=sende, jetzt=None):
                 return {}
             raise
         try:
+            runde_sichern(q, pg)
+        except Exception as e:
+            log("Runde sichern übersprungen:", fehlerart(e))
+        try:
             kick_auto(q, pg.evaluate(KICK_PLAN_JS))
         except Exception as e:
-            log("Kick-Tipp-Automatik übersprungen:", str(e)[:200])
-        for sid, s in subs.items():
+            log("Kick-Tipp-Automatik übersprungen:", fehlerart(e))
+        for nr, (sid, s) in enumerate(subs.items(), 1):
             u = users.get(s.get("uid", ""))
             if not u:
-                log(f"{sid}: kein Zugang mehr → Abo gelöscht")
+                log(f"Handy {nr}: kein Zugang mehr → Abo gelöscht")
                 q.delete("push", sid); q.delete("pushstate", sid)
                 bericht[sid] = "gelöscht"
                 continue
@@ -349,10 +384,9 @@ def lauf(q, sender=sende, jetzt=None):
             res = pg.evaluate("u=>window.pushBotRows(u)", {
                 "uid": s["uid"], "name": u.get("name", ""), "role": u.get("role", ""), "owner": u.get("owner"),
                 "nset": s.get("nset") or {}, "nseen": sorted(nseen) if nseen is not None else None, "seen": seen})
-            name = u.get("name", "?")
             if res["init"]:
                 q.set("pushstate", sid, {"nseen": res["nseen"], "seen": res["seen"], "last": int(time.time() * 1000)})
-                log(f"{name}: neu angemeldet – aktueller Stand gemerkt, nix verschickt")
+                log(f"Handy {nr}: neu angemeldet – aktueller Stand gemerkt, nix verschickt")
                 bericht[sid] = "start"
                 continue
             rows = res["rows"]
@@ -360,7 +394,7 @@ def lauf(q, sender=sende, jetzt=None):
                 bericht[sid] = 0
                 continue
             if nachtruhe(s.get("nset") or {}, jetzt):
-                log(f"{name}: {len(rows)} neu, aber Nachtruhe – kommt ab 7 Uhr")
+                log(f"Handy {nr}: {len(rows)} neu, aber Nachtruhe – kommt ab 7 Uhr")
                 bericht[sid] = "nacht"
                 continue
             ergebnis = "ok"
@@ -371,7 +405,7 @@ def lauf(q, sender=sende, jetzt=None):
                 if ergebnis != "ok":
                     break
             if ergebnis == "weg":
-                log(f"{name}: Push-Adresse gibt’s nicht mehr → Abo gelöscht")
+                log(f"Handy {nr}: Push-Adresse gibt’s nicht mehr → Abo gelöscht")
                 q.delete("push", sid); q.delete("pushstate", sid)
                 bericht[sid] = "gelöscht"
                 continue
@@ -382,19 +416,19 @@ def lauf(q, sender=sende, jetzt=None):
                     if r["chat"]:
                         se[r["chat"]] = max(se.get(r["chat"], 0) or 0, r["chatTs"])
                 q.set("pushstate", sid, {"nseen": sorted(ns), "seen": se, "last": int(time.time() * 1000)})
-                log(f"{name}: {len(rows)} neu → verschickt: " + " | ".join(r["t"] for r in rows))
+                log(f"Handy {nr}: {len(rows)} neu → verschickt")
                 bericht[sid] = len(rows)
             else:
                 bericht[sid] = "fehler"
         if fehler:
-            log("JS-Fehler in der App:", fehler[:3])
+            log(f"JS-Fehler in der App: {len(fehler)} (Einzelheiten in der App unter Statistik › Fehler & Support)")
         b.close()
     datum = jetzt.strftime("%Y-%m-%d")
     try:
         statistik_schreiben(q, datum, zahl)
         fehler_alarm(q, subs, users, priv, datum, sender)
     except Exception as e:  # Statistik darf den Versand nie stören
-        log("Statistik/Alarm übersprungen:", str(e)[:200])
+        log("Statistik/Alarm übersprungen:", fehlerart(e))
     return bericht
 
 
@@ -410,15 +444,29 @@ def testpush(q, name, sender=sende):
         m = {"title": "Auf Tasch: Test", "body": "Wenn du das liest, klappt Push. Die Zahl am App-Symbol sollte 1 zeigen.",
              "tag": "test", "badge": 1, "keys": [], "chat": None, "act": "nav", "a": "start", "b": None}
         e = sender(s["sub"], m, priv)
-        log(f"Test an {u.get('name', '?')} ({sid}): {e}")
+        log(f"Test an Handy {n + 1}: {e}")
         n += 1
     if not n:
-        log(f"Kein angemeldetes Handy für „{name}“ gefunden.")
+        log("Kein angemeldetes Handy für diesen Namen gefunden.")
+
+
+def test_empfaenger():
+    """Name für die Test-Mitteilung aus der Ereignis-Datei statt aus einer Umgebungsvariable – die stünde offen im Protokoll."""
+    try:
+        with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+            return str(((json.load(f) or {}).get("inputs") or {}).get("test_an") or "").strip()
+    except (KeyError, OSError, ValueError):
+        return ""
 
 
 if __name__ == "__main__":
-    quelle = DateiQuelle(sys.argv[1]) if len(sys.argv) > 1 else FirestoreQuelle()
-    if os.environ.get("TESTPUSH", "").strip():
-        testpush(quelle, os.environ["TESTPUSH"].strip())
-    else:
-        lauf(quelle)
+    try:
+        quelle = DateiQuelle(sys.argv[1]) if len(sys.argv) > 1 else FirestoreQuelle()
+        an = test_empfaenger()
+        if an:
+            testpush(quelle, an)
+        else:
+            lauf(quelle)
+    except Exception as e:
+        log("Abbruch:", fehlerart(e))
+        sys.exit(1)

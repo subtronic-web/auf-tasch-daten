@@ -1,3 +1,4 @@
+# Öffentliches Repository: Die Protokolle dieser Läufe kann jeder lesen. Der Bot schreibt deshalb nur Zahlen, keine Namen oder Inhalte.
 name: Push-Mitteilungen verschicken
 on:
   schedule:
@@ -29,5 +30,4 @@ jobs:
       - name: Neues raussuchen und verschicken
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
-          TESTPUSH: ${{ github.event.inputs.test_an }}
         run: python3 scripts/push_bot.py

@@ -27,7 +27,7 @@ class PushStatistik(unittest.TestCase):
     def test_alarm_nur_admin_und_einmal(self):
         gesendet = []
         q = self.quelle({
-            "users": {"a": {"name": "David", "role": "admin"}, "b": {"name": "Paula", "role": "dk"}},
+            "users": {"a": {"name": "Admin A", "role": "admin"}, "b": {"name": "Person B", "role": "dk"}},
             "statsErrors": {"x1": {"date": "2026-12-14", "code": "version", "count": 3}, "x2": {"date": "2026-12-14", "code": "version", "count": 2},
                             "x3": {"date": "2026-12-14", "code": "net", "count": 1}, "x4": {"date": "2026-12-13", "code": "js", "count": 9}}})
         subs = {"s1": {"uid": "a", "sub": {"endpoint": "https://fcm.googleapis.com/x"}}, "s2": {"uid": "b", "sub": {"endpoint": "https://fcm.googleapis.com/y"}}}
