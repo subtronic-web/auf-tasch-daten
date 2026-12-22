@@ -93,18 +93,18 @@
   {
    "opp": "1. FC Saarbrücken",
    "comp": "3. Liga",
-   "start": "2027-02-05",
-   "end": "2027-02-07",
-   "time": null,
-   "confirmed": false
+   "start": "2027-02-06",
+   "end": null,
+   "time": "16:30",
+   "confirmed": true
   },
   {
    "opp": "FC Viktoria Köln",
    "comp": "3. Liga",
-   "start": "2027-02-19",
-   "end": "2027-02-21",
-   "time": null,
-   "confirmed": false
+   "start": "2027-02-20",
+   "end": null,
+   "time": "14:00",
+   "confirmed": true
   },
   {
    "opp": "Rot-Weiss Essen",
