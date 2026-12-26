@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T02:27:26+01:00",
+ "stand": "2026-12-26T02:19:52+01:00",
  "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
  "quellen": [
   "OpenLigaDB",
