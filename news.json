@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-25",
+  "aktualisiert": "2026-12-28",
   "news": [
+    {
+      "titel": "am Geburtstag der Kogge: Manfred Wimmer wird 72",
+      "datum": "2026-12-28",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/am-geburtstag-der-kogge-manfred-wimmer-wird-72.html"
+    },
     {
       "titel": "Hansa-Frauen: Heiko Junghans legt Traineramt nieder – Tim Sandau übernimmt",
       "datum": "2026-12-25",
@@ -80,12 +86,6 @@
       "kategorie": "Tickets",
       "url": "https://www.fch.de/news/ticket-infos-fuers-auswaertsspiel-in-ingolstadt.html",
       "kurz": "Zum ersten Auswärtsspiel im neuen Jahr geht's für uns am 16.01.2027 (Sonnabend) zum FC Ingolstadt"
-    },
-    {
-      "titel": "66 Jahre Hansa! Langjährigstes Vereinsmitglied zu Gast beim FCH",
-      "datum": "2026-12-15",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/66-jahre-hansa-langjaehrigstes-vereinsmitglied-zu-gast-beim-fch.html"
     }
   ]
 }
