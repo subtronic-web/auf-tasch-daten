@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-28",
+  "aktualisiert": "2026-12-30",
   "news": [
+    {
+      "titel": "FCH-Podcast mit Arvid Langschwager von der Hansa-Stiftung",
+      "datum": "2026-12-30",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/fch-podcast-mit-arvid-langschwager-von-der-hansa-stiftung.html"
+    },
     {
       "titel": "am Geburtstag der Kogge: Manfred Wimmer wird 72",
       "datum": "2026-12-28",
@@ -79,13 +85,6 @@
       "datum": "2026-12-16",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/david-kopacz-zu-gast-neue-folge-vom-hansa-podcast.html"
-    },
-    {
-      "titel": "Ticket-Infos fürs Auswärtsspiel in Ingolstadt",
-      "datum": "2026-12-15",
-      "kategorie": "Tickets",
-      "url": "https://www.fch.de/news/ticket-infos-fuers-auswaertsspiel-in-ingolstadt.html",
-      "kurz": "Zum ersten Auswärtsspiel im neuen Jahr geht's für uns am 16.01.2027 (Sonnabend) zum FC Ingolstadt"
     }
   ]
 }
