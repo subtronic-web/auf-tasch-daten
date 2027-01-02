@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T02:56:28+01:00",
+ "stand": "2027-01-02T13:24:19+01:00",
  "hinweis": "Automatisch erzeugt (scripts/build_live.py). tv.art: free = kostenlos, pay = Abo. geplant = noch nicht vom Sender bestätigt. allgemein = Link führt auf eine Übersichtsseite. tvOffen = Free-TV noch unklar. streamStart = Sendebeginn.",
  "quellen": [
   "OpenLigaDB",
@@ -8,5 +8,37 @@
   "fch.de Fanradio"
  ],
  "fehler": [],
- "spiele": []
+ "spiele": [
+  {
+   "datum": "2027-01-16",
+   "zeit": "14:00",
+   "heim": "FC Ingolstadt 04",
+   "gast": "Hansa",
+   "auswaerts": true,
+   "wettbewerb": "3. Liga · 19. Spieltag",
+   "tv": [
+    {
+     "name": "MagentaSport",
+     "art": "pay",
+     "allgemein": true,
+     "url": "https://www.magentasport.de/fussball/3-liga"
+    }
+   ],
+   "stream": [],
+   "audio": [
+    {
+     "name": "NDR 1 Radio MV",
+     "kurz": "NDR Audio",
+     "url": "https://www.ndr.de/radiomv/sendungen/hansa/fc-ingolstadt-gegen-hansa-rostock,audiostream-fc-ingolstadt-hansa-rostock-104.html"
+    },
+    {
+     "name": "Hansa-Fanradio",
+     "kurz": "Fanradio",
+     "url": "https://www.fch.de/news-media/fanradio-podcast.html"
+    }
+   ],
+   "streamStart": "2027-01-16T13:45+01:00",
+   "tvOffen": true
+  }
+ ]
 }
