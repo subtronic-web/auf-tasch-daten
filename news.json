@@ -1,6 +1,12 @@
 {
-  "aktualisiert": "2026-12-30",
+  "aktualisiert": "2027-01-02",
   "news": [
+    {
+      "titel": "David Hummel auf Leihbasis zur SG Sonnenhof Großaspach",
+      "datum": "2027-01-02",
+      "kategorie": "Verein",
+      "url": "https://www.fch.de/news/david-hummel-auf-leihbasis-zur-sg-sonnenhof-grossaspach.html"
+    },
     {
       "titel": "FCH-Podcast mit Arvid Langschwager von der Hansa-Stiftung",
       "datum": "2026-12-30",
@@ -79,12 +85,6 @@
       "datum": "2026-12-16",
       "kategorie": "Verein",
       "url": "https://www.fch.de/news/winterwunderland-in-alte-steinhorst-beim-22-tannenbaumschlagen.html"
-    },
-    {
-      "titel": "David Kopacz zu Gast: neue Folge vom Hansa-Podcast",
-      "datum": "2026-12-16",
-      "kategorie": "Verein",
-      "url": "https://www.fch.de/news/david-kopacz-zu-gast-neue-folge-vom-hansa-podcast.html"
     }
   ]
 }
